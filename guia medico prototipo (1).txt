@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Clínico Médico</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+/* ══════════════════════ RESET ══════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ══════════════════════ CORES ESCURAS ══════════════════════ */
+:root {
+  --bg0:     #0f1117;   /* fundo raiz */
+  --bg1:     #181c26;   /* fundo header/nav */
+  --bg2:     #1e2436;   /* fundo card */
+  --bg3:     #252d42;   /* fundo info-box */
+  --bg4:     #2c3652;   /* hover card-header */
+  --border:  #2e3a52;   /* bordas gerais */
+  --border2: #3d4d6e;   /* bordas enfatizadas */
+
+  --text1:   #eef0f6;   /* texto principal */
+  --text2:   #98a4bf;   /* texto secundário */
+  --text3:   #5c6c8a;   /* texto terciário */
+
+  /* Cores de acento */
+  --blue:    #3b82f6;
+  --blue-bg: #1a2e4a;
+  --blue-lt: #93c5fd;
+
+  --teal:    #14b8a6;
+  --teal-bg: #0f2d2a;
+  --teal-lt: #5eead4;
+
+  --green:   #22c55e;
+  --green-bg:#0f2e1a;
+  --green-lt:#86efac;
+
+  --amber:   #f59e0b;
+  --amber-bg:#2d2008;
+  --amber-lt:#fcd34d;
+
+  --red:     #ef4444;
+  --red-bg:  #2d0f0f;
+  --red-lt:  #fca5a5;
+
+  --purple:  #a78bfa;
+  --purple-bg:#1e1535;
+  --purple-lt:#c4b5fd;
+
+  --coral:   #fb923c;
+  --coral-bg:#2d1508;
+  --coral-lt:#fdba74;
+
+  --gray-bg: #1a2030;
+  --gray-lt: #64748b;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* ══════════════════════ BASE ══════════════════════ */
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg0);
+  color: var(--text1);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ══════════════════════ HEADER ══════════════════════ */
+.site-header {
+  background: var(--bg1);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 20px;
+  position: sticky; top: 0; z-index: 200;
+  display: flex; align-items: center; gap: 14px;
+}
+.site-header .logo {
+  width: 36px; height: 36px; border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #3b82f6, #14b8a6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.site-header h1 { font-size: 15px; font-weight: 600; color: var(--text1); }
+.site-header p  { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+/* ══════════════════════ LAYOUT ══════════════════════ */
+.app { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+
+/* ══════════════════════ NAV ══════════════════════ */
+.nav {
+  display: flex; gap: 6px;
+  margin-bottom: 20px;
+  overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--text2);
+  font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.18s;
+}
+.nav-btn i { font-size: 14px; }
+.nav-btn:hover  { background: var(--bg4); color: var(--text1); border-color: var(--blue); }
+.nav-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* ══════════════════════ SECTIONS ══════════════════════ */
+.section { display: none; }
+.section.active { display: block; }
+
+.section-title {
+  font-size: 18px; font-weight: 700; color: var(--text1);
+  margin-bottom: 4px;
+}
+.section-subtitle {
+  font-size: 13px; color: var(--text2); margin-bottom: 16px;
+}
+
+/* ══════════════════════ SEARCH ══════════════════════ */
+.search-wrap { position: relative; margin-bottom: 10px; }
+.search-wrap i {
+  position: absolute; left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3); font-size: 16px; pointer-events: none;
+}
+.search-bar {
+  width: 100%;
+  padding: 9px 14px 9px 38px;
+  background: var(--bg2); color: var(--text1);
+  border: 1px solid var(--border2); border-radius: var(--radius-md);
+  font-size: 13.5px;
+}
+.search-bar::placeholder { color: var(--text3); }
+.search-bar:focus { outline: none; border-color: var(--blue); }
+
+/* ══════════════════════ FILTER ROW ══════════════════════ */
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-btn {
+  padding: 4px 13px; border-radius: 14px;
+  border: 1px solid var(--border2);
+  background: var(--bg2); color: var(--text2);
+  font-size: 12px; cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover  { background: var(--bg4); color: var(--text1); }
+.filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 600; }
+
+/* ══════════════════════ CARDS ══════════════════════ */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 10px; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: var(--border2); }
+
+.card-header {
+  padding: 14px 16px; cursor: pointer;
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-header:hover { background: var(--bg4); }
+.card-header:active { background: var(--bg3); }
+
+.card-title   { font-size: 14px; font-weight: 600; color: var(--text1); }
+.card-subtitle{ font-size: 12px; color: var(--text2); margin-top: 3px; }
+
+.card-body {
+  display: none;
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+}
+.card-body.open { display: block; padding-top: 14px; }
+
+.chevron { font-size: 18px; color: var(--text3); transition: transform 0.22s; flex-shrink: 0; margin-top: 2px; }
+.chevron.open { transform: rotate(180deg); color: var(--blue); }
+
+/* ══════════════════════ GRIDS ══════════════════════ */
+.row   { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; }
+
+/* ══════════════════════ INFO BOXES ══════════════════════ */
+.info-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 11px 13px; font-size: 13px;
+}
+.info-box strong {
+  display: block; font-weight: 600;
+  font-size: 11.5px; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+.info-box span { color: var(--text1); line-height: 1.55; }
+
+/* ══════════════════════ ALERT BOXES ══════════════════════ */
+.warn-box, .danger-box, .ok-box, .info-accent-box {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 10px 14px; font-size: 13px;
+  margin-top: 10px; line-height: 1.6;
+}
+.warn-box        { background: var(--amber-bg); border-left: 3px solid var(--amber); color: var(--amber-lt); }
+.danger-box      { background: var(--red-bg);   border-left: 3px solid var(--red);   color: var(--red-lt); }
+.ok-box          { background: var(--green-bg); border-left: 3px solid var(--green); color: var(--green-lt); }
+.info-accent-box { background: var(--blue-bg);  border-left: 3px solid var(--blue);  color: var(--blue-lt); }
+
+/* ══════════════════════ BADGES ══════════════════════ */
+.badge {
+  display: inline-block; font-size: 11px; font-weight: 600;
+  padding: 2px 9px; border-radius: 10px;
+  margin-right: 5px; margin-bottom: 5px;
+}
+.badge-blue   { background: var(--blue-bg);   color: var(--blue-lt); }
+.badge-teal   { background: var(--teal-bg);   color: var(--teal-lt); }
+.badge-red    { background: var(--red-bg);    color: var(--red-lt); }
+.badge-amber  { background: var(--amber-bg);  color: var(--amber-lt); }
+.badge-green  { background: var(--green-bg);  color: var(--green-lt); }
+.badge-gray   { background: var(--gray-bg);   color: var(--gray-lt); }
+.badge-purple { background: var(--purple-bg); color: var(--purple-lt); }
+.badge-coral  { background: var(--coral-bg);  color: var(--coral-lt); }
+
+/* ══════════════════════ TYPOGRAPHY ══════════════════════ */
+.tag-row   { margin-bottom: 10px; }
+.sub-title {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.07em;
+  color: var(--text3); margin: 14px 0 7px;
+}
+p.note { font-size: 13px; color: var(--text2); line-height: 1.65; margin-top: 6px; }
+p.note strong, p.note b { color: var(--text1); }
+
+ul.list { font-size: 13px; line-height: 1.75; padding-left: 1.2rem; color: var(--text1); }
+ul.list li { margin-bottom: 3px; }
+ul.list strong { color: var(--blue-lt); }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+
+/* ══════════════════════ CHECKLIST ══════════════════════ */
+.checklist { list-style: none; padding: 0; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 13px; padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.55; color: var(--text1);
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon  { color: var(--green);  font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+.alert-icon  { color: var(--red);    font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+
+/* ══════════════════════ SCROLLBAR GLOBAL ══════════════════════ */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg0); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">📋</div>
+  <div>
+    <h1>Guia Clínico Médico</h1>
+    <p>Antibióticos · Anticoncepcionais · UTI · Escalas · Scores · Interações · Emergência</p>
+  </div>
+</header>
+
+<div class="app">
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('atb')"><i class="ti ti-pill" aria-hidden="true"></i> Antibióticos</button>
+    <button class="nav-btn" onclick="showSection('anti')"><i class="ti ti-heart" aria-hidden="true"></i> Anticoncepcionais</button>
+    <button class="nav-btn" onclick="showSection('intern')"><i class="ti ti-activity" aria-hidden="true"></i> Pac. Internado</button>
+    <button class="nav-btn" onclick="showSection('escalas')"><i class="ti ti-brain" aria-hidden="true"></i> Escalas Neuro</button>
+    <button class="nav-btn" onclick="showSection('scores')"><i class="ti ti-chart-bar" aria-hidden="true"></i> Scores UTI</button>
+    <button class="nav-btn" onclick="showSection('interacoes')"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Interações</button>
+    <button class="nav-btn" onclick="showSection('emergencia')"><i class="ti ti-ambulance" aria-hidden="true"></i> Emergência</button>
+  </div>
+
+  <!-- ANTIBIOTICOTERAPIA -->
+  <div id="atb" class="section active">
+    <div class="section-title">Antibioticoterapia — espectro, doses e conduta</div>
+    <input class="search-bar" id="atb-search" placeholder="Buscar antibiótico ou patologia..." oninput="filterCards('atb')">
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterTag('atb','all',this)">Todos</button>
+      <button class="filter-btn" onclick="filterTag('atb','gp',this)">Gram+</button>
+      <button class="filter-btn" onclick="filterTag('atb','gn',this)">Gram-</button>
+      <button class="filter-btn" onclick="filterTag('atb','anaer',this)">Anaeróbios</button>
+      <button class="filter-btn" onclick="filterTag('atb','atip',this)">Atípicos</button>
+      <button class="filter-btn" onclick="filterTag('atb','broad',this)">Amplo espectro</button>
+    </div>
+    <div id="atb-cards">
+
+      <!-- PENICILINAS -->
+      <div class="card" data-tags="gp gn" data-text="penicilina amoxicilina ampicilina streptococcus sífilis otite">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Penicilinas</div><div class="card-subtitle">Amoxicilina, Ampicilina, Penicilina G/V, Piperacilina-tazobactam</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-blue">Gram+ (strep, entero)</span><span class="badge badge-green">Treponema</span><span class="badge badge-teal">Listeria</span></div>
+          <div class="sub-title">Espectro</div>
+          <p class="note">Penicilina G/V: Streptococcus pyogenes, S. pneumoniae, Treponema pallidum, Clostridium, Actinomyces. Amoxicilina estende para Haemophilus (não produtor de β-lactamase), E. faecalis. <strong>Pip-tazo</strong>: Gram+ e Gram- incluindo Pseudomonas, anaeróbios — uso hospitalar.</p>
+          <div class="sub-title">Doses principais</div>
+          <div class="row">
+            <div class="info-box"><strong>Amoxicilina oral</strong><span>500–1000 mg 8/8h. Faringite por Strep: 1g 12/12h × 10d. Otite: 80–90 mg/kg/d (criança).</span></div>
+            <div class="info-box"><strong>Amox-clavulanato</strong><span>875/125 mg 12/12h oral. Mordida/celulite: 875/125 8/8h × 5–7d.</span></div>
+            <div class="info-box"><strong>Penicilina G cristalina</strong><span>Sífilis terciária/neurossífilis: 3–4 MUI IV 4/4h × 10–14d.</span></div>
+            <div class="info-box"><strong>Pip-tazobactam</strong><span>4,5g IV 6/6h (ou 3,375g 6/6h). Extendida: 4,5g em 4h inf. para Pseudomonas.</span></div>
+          </div>
+          <div class="warn-box"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Resistência por β-lactamases: sempre associar inibidor em infecções hospitalares. MRSA = sem cobertura. Ajuste renal: pip-tazo se ClCr &lt; 40.</div>
+          <div class="sub-title">Efeitos adversos</div>
+          <ul class="list"><li>Reação alérgica (0,01–0,05% anafilaxia — interrogar alergia antes)</li><li>Diarreia / colite por C. difficile (maior risco com amox-clav)</li><li>Neurotoxicidade em doses altas de Pen G IV (convulsões)</li><li>Pip-tazo: hiponatremia, hipocalemia, nefrotoxicidade aditiva com aminoglicosídeos</li></ul>
+        </div>
+      </div>
+
+      <!-- CEFALOSPORINAS -->
+      <div class="card" data-tags="gp gn broad" data-text="cefalosporina ceftriaxona cefazolina cefepime meningite pneumonia ITU">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Cefalosporinas</div><div class="card-subtitle">1ª a 5ª geração — escalonamento de espectro</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="sub-title">Escalonamento de geração</div>
+          <div class="row-3">
+            <div class="info-box"><strong>1ª — Cefazolina</strong><span>Profilaxia cirúrgica 2g IV (3g se ≥120kg). MSSA, Strep. Dose terapêutica: 1–2g 8/8h.</span></div>
+            <div class="info-box"><strong>2ª — Cefuroxima</strong><span>ITU, OUVIDO médio, Haemophilus. 500 mg oral 12/12h ou 750mg–1,5g IV 8/8h.</span></div>
+            <div class="info-box"><strong>3ª — Ceftriaxona ★</strong><span>Meningite: 2g IV 12/12h. Pneumonia grave: 2g/d. Gonorreia: 500mg IM dose única. Sepse: 2g/d.</span></div>
+          </div>
+          <div class="row">
+            <div class="info-box"><strong>3ª — Ceftazidima</strong><span>Pseudomonas (≠ ceftriaxona). 2g IV 8/8h. Fibrose cística, Gram- hospitalar.</span></div>
+            <div class="info-box"><strong>4ª — Cefepime</strong><span>Pseudomonas + Gram+ cocos. 2g IV 8/8h. Febril neutropênico, sepse hospitalar.</span></div>
+          </div>
+          <div class="info-accent-box">Ceftarolina (5ª geração): único β-lactâmico com atividade anti-MRSA — 600mg IV 12/12h. Indicação: pneumonia comunidade grave, infecção de pele complicada.</div>
+          <div class="warn-box">Reação cruzada com penicilinas: risco &lt;2% com alergia leve a penicilina. Com anafilaxia grave a penicilina: evitar ou usar cefazolina (baixa reatividade cruzada) com cautela. Ajuste renal a partir de geração 3+ (ceftriaxona: excreção biliar, segura na DRC).</div>
+          <div class="sub-title">Efeitos adversos</div>
+          <ul class="list"><li>Hipersensibilidade (rash, urticária, anafilaxia rara)</li><li>C. difficile (risco moderado)</li><li>Cefepime: neurotoxicidade (confusão, mioclonias) — principalmente em DRC sem ajuste</li><li>Ceftriaxona: colelitíase biliar (uso prolongado), precipitação com cálcio IV (neonatos)</li></ul>
+        </div>
+      </div>
+
+      <!-- CARBAPENÊMICOS -->
+      <div class="card" data-tags="broad gn anaer" data-text="carbapenêmico meropenem imipenem ertapenem KPC sepse UTI resistente">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Carbapenêmicos</div><div class="card-subtitle">Reserva para infecções graves resistentes</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-coral">Últimas linhas</span><span class="badge badge-red">ESBL cobertos</span><span class="badge badge-gray">MRSA: NÃO</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Meropenem ★</strong><span>1–2g IV 8/8h (meningite: 2g 8/8h). Infusão estendida em 3h para PK/PD. Amplo espectro incluindo Pseudomonas.</span></div>
+            <div class="info-box"><strong>Imipenem-cilastatina</strong><span>500mg–1g IV 6/6h. Similar ao meropenem. Maior risco de convulsão (epilépticos: preferir meropenem).</span></div>
+            <div class="info-box"><strong>Ertapenem</strong><span>1g IV/IM 1×/d. NÃO cobre Pseudomonas/Acinetobacter. Útil ambulatorial ou infecção comunitária por ESBL.</span></div>
+            <div class="info-box"><strong>Doripenem</strong><span>500mg IV 8/8h. Menor risco convulsão. Atividade anti-Pseudomonas similar ao meropenem.</span></div>
+          </div>
+          <div class="danger-box"><strong>KPC e carbapenemases:</strong> Colistina + meropenem em altas doses (2g 8/8h inf. estendida) ou ceftazidima-avibactam (2,5g 8/8h) — nova opção para KPC e OXA-48. Sempre guiar por antibiograma e infectologista.</div>
+          <div class="sub-title">Efeitos adversos</div>
+          <ul class="list"><li>Convulsões: imipenem &gt; meropenem (especialmente em insuficiência renal)</li><li>Náuseas, vômitos (principalmente imipenem)</li><li>Superinfecção por fungos (Candida) e C. difficile</li><li>Ajuste renal obrigatório em todos</li></ul>
+        </div>
+      </div>
+
+      <!-- MACROLÍDEOS/AZITROMICINA -->
+      <div class="card" data-tags="gp atip" data-text="azitromicina claritromicina macrolídeo atípico pneumonia mycoplasma chlamydia H. pylori">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Macrolídeos</div><div class="card-subtitle">Azitromicina, Claritromicina, Eritromicina</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-purple">Atípicos</span><span class="badge badge-blue">Gram+ (alternativa)</span><span class="badge badge-teal">Mycobacterium avium</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Azitromicina ★</strong><span>PAC atípica: 500mg/d × 5d. DST (clamídia): 1g dose única. Coqueluche: 500mg d1, 250mg d2–5.</span></div>
+            <div class="info-box"><strong>Claritromicina</strong><span>H. pylori (tríplice): 500mg 12/12h × 14d. PAC: 500mg 12/12h × 7d. MAC prophylaxis: 500mg 12/12h.</span></div>
+          </div>
+          <div class="warn-box"><strong>Interações QT:</strong> Azitromicina e claritromicina prolongam QTc — evitar com outros QT-prolongadores (antipsicóticos, amiodarona, antifúngicos azólicos). ECG se cardiopata. Claritromicina é potente inibidor CYP3A4 — verificar todas as medicações do paciente.</div>
+          <div class="sub-title">Efeitos adversos</div>
+          <ul class="list"><li>GI: náuseas, diarreia (eritromicina > azitromicina)</li><li>QT longo — avaliar ECG baseline em risco</li><li>Hepatotoxicidade (eritromicina estolato — evitar)</li><li>Perda auditiva reversível em doses altas/prolongadas</li></ul>
+        </div>
+      </div>
+
+      <!-- FLUORQUINOLONAS -->
+      <div class="card" data-tags="gn gp atip broad" data-text="ciprofloxacino levofloxacino quinolona ITU pneumonia próstata prostatite">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Fluorquinolonas</div><div class="card-subtitle">Ciprofloxacino, Levofloxacino, Moxifloxacino</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-green">Excelente biodisponibilidade oral</span><span class="badge badge-blue">Cobertura atípicos (Levo/Moxi)</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Ciprofloxacino</strong><span>ITU complicada: 500mg 12/12h × 7d. Prostatite: 500mg 12/12h × 28d. Antraz: 500mg 12/12h × 60d. IV: 400mg 12/12h.</span></div>
+            <div class="info-box"><strong>Levofloxacino ★</strong><span>PAC: 750mg/d × 5d ou 500mg/d × 7–14d. ITU: 750mg/d × 5d. Excelente para Legionella, atípicos.</span></div>
+            <div class="info-box"><strong>Moxifloxacino</strong><span>PAC, sinusite, exacerbação DPOC: 400mg/d × 5–10d. NÃO excretado via renal — não usar em ITU. Maior QTc.</span></div>
+            <div class="info-box"><strong>Norfloxacino</strong><span>ITU baixa não complicada: 400mg 12/12h × 3–7d. Profilaxia PBE cirrótico: 400mg/d.</span></div>
+          </div>
+          <div class="danger-box"><strong>Restrições FDA/ANVISA:</strong> Reservar para infecções sem alternativa adequada. Risco de tendinite/ruptura de tendão (aumentado com corticoides, >60a, transplante renal), neuropatia periférica irreversível, dissecção aórtica. Evitar em menores de 18a (exceto exceções).</div>
+          <div class="sub-title">Efeitos adversos relevantes</div>
+          <ul class="list"><li>Tendinopatia/ruptura (tendão de Aquiles) — suspender se dor</li><li>QT prolongado (moxifloxacino > levofloxacino > cipro)</li><li>Fotossensibilidade</li><li>Convulsões (risco aumentado com AINE, teofilina)</li><li>Resistência crescente de E. coli e Pseudomonas — verificar epidemiologia local</li></ul>
+        </div>
+      </div>
+
+      <!-- GLICOPEPTÍDEOS / MRSA -->
+      <div class="card" data-tags="gp" data-text="vancomicina teicoplanina MRSA gram+ hospital enterococo">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Glicopeptídeos — Anti-MRSA</div><div class="card-subtitle">Vancomicina, Teicoplanina, Linezolida, Daptomicina</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-red">MRSA</span><span class="badge badge-coral">VRE (linezolida/daptomicina)</span><span class="badge badge-gray">Gram+ apenas</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Vancomicina ★</strong><span>15–20 mg/kg/dose IV 8–12/12h (máx 3g/dose). Meta AUC/MIC ≥400 (monitorar). Meningite: +rifampicina. C. diff oral: 125mg 6/6h × 10d.</span></div>
+            <div class="info-box"><strong>Teicoplanina</strong><span>Curva de ataque: 6–12mg/kg 12/12h × 3 doses. Manutenção: 6–12mg/kg/d. Vantagem: pode ser IM, menor nefrotoxicidade.</span></div>
+            <div class="info-box"><strong>Linezolida</strong><span>600mg IV/oral 12/12h. Excelente biodisponibilidade oral (100%). MRSA pulmonar/SSTI. Limite 28d.</span></div>
+            <div class="info-box"><strong>Daptomicina</strong><span>4–6mg/kg/d IV (infecção SSTI). 6–10mg/kg/d (bacteremia/endocardite). NÃO usar em pneumonia — inativada pelo surfactante.</span></div>
+          </div>
+          <div class="danger-box"><strong>Vancomicina — monitoramento obrigatório:</strong> Dosar AUC ou nível vale (10–15 µg/mL convencional ou AUC 400–600). Nefrotoxicidade dose-dependente, aumentada com aminoglicosídeos, contraste, furosemida. "Red man syndrome" (não é alergia real): infundir em ≥1h, pré-medicar se recorrente.</div>
+          <div class="warn-box"><strong>Linezolida:</strong> Inibidor MAO — interação serotonérgica grave com antidepressivos (serotonina síndrome). Mielotoxicidade em uso &gt;2 semanas (trombocitopenia). Monitorar hemograma semanal.</div>
+        </div>
+      </div>
+
+      <!-- AMINOGLICOSÍDEOS -->
+      <div class="card" data-tags="gn broad" data-text="gentamicina amicacina aminoglicosídeo gram- sepse endocardite">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Aminoglicosídeos</div><div class="card-subtitle">Gentamicina, Amicacina, Tobramicina</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-blue">Gram- (incluindo Pseudomonas)</span><span class="badge badge-purple">Sinergia Gram+ (endocardite)</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Gentamicina</strong><span>5–7 mg/kg/d dose única (extended interval). Endocardite Enterococcus: 1mg/kg 8/8h + ampicilina. Ajuste renal rigoroso.</span></div>
+            <div class="info-box"><strong>Amicacina ★</strong><span>15–20 mg/kg/d dose única. Melhor perfil de resistência. Pseudomonas multirresistente: 25–30mg/kg/d. Nível pico 56–64 µg/mL.</span></div>
+          </div>
+          <div class="danger-box"><strong>Nefrotoxicidade e ototoxicidade:</strong> Monitorar creatinina diariamente em UTI. Dose única diária = menor nefrotoxicidade vs doses fracionadas. Verificar nível vale (&lt;1 µg/mL gentamicina) antes da próxima dose. EVITAR em gestantes (ototoxicidade fetal).</div>
+        </div>
+      </div>
+
+      <!-- METRONIDAZOL / ANAERÓBIOS -->
+      <div class="card" data-tags="anaer" data-text="metronidazol clindamicina anaeróbio C. difficile Bacteroides abscesso">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Antibióticos para Anaeróbios</div><div class="card-subtitle">Metronidazol, Clindamicina, Ornidazol</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="info-box"><strong>Metronidazol ★</strong><span>500mg IV/oral 8/8h. Anaeróbios abdominais, C. diff leve-mod (oral 500mg 8/8h × 10d), vaginose bacteriana (500mg 12/12h × 7d), amebíase (750mg 8/8h × 7–10d).</span></div>
+            <div class="info-box"><strong>Clindamicina</strong><span>600–900mg IV 8/8h ou 300–450mg oral 6–8h. Anaeróbios bucopulmonares, fasciite necrotizante (inibe toxina), MRSA SSTI (oral). Maior risco C. diff.</span></div>
+          </div>
+          <div class="warn-box">Metronidazol: efeito antabuse com álcool (proibir). Neuropatia periférica em uso prolongado. Cruzar com warfarina (eleva INR). C. diff grave/recidivante: preferir vancomicina oral ou fidaxomicina.</div>
+        </div>
+      </div>
+
+      <!-- SULFA/TRIMETOPRIM -->
+      <div class="card" data-tags="gp gn" data-text="sulfametoxazol trimetoprim SMX cotrimoxazol Bactrim ITU Pneumocystis MRSA">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Sulfametoxazol-Trimetoprim (SMX-TMP)</div><div class="card-subtitle">Bactrim — ITU, PCP, MRSA comunitário</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="info-box"><strong>ITU não complicada</strong><span>1 comp. forte (800/160mg) 12/12h × 3d (mulher). 7d (homem/complicada).</span></div>
+            <div class="info-box"><strong>PCP (Pneumocystis)</strong><span>15–20mg/kg/d de TMP IV/oral div 6/6–8h × 21d. Profilaxia CD4&lt;200: 1 comp./d.</span></div>
+            <div class="info-box"><strong>MRSA comunitário (SSTI)</strong><span>1–2 comp. forte 12/12h × 5–10d. Verificar sensibilidade local.</span></div>
+            <div class="info-box"><strong>Nocardia</strong><span>15mg/kg/d TMP div 12/12h × 3–6 meses. Associar imipenem no grave.</span></div>
+          </div>
+          <div class="danger-box">Evitar em gestantes (especialmente 1º trimestre e 3º — risco kernicterus). Hiperpotassemia — cuidado com IECAs/BRAs/espironolactona. Mielossupressão em uso prolongado. Ajuste renal obrigatório (ClCr &lt;30: evitar ou reduzir dose).</div>
+        </div>
+      </div>
+
+      <!-- TETRACICILINAS/DOXICICLINA -->
+      <div class="card" data-tags="atip gn" data-text="doxiciclina tetraciclina atípico Rickettsia Lyme Chlamydia acne">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Tetraciclinas — Doxiciclina</div><div class="card-subtitle">Doxiciclina, Minociclina, Tigeciclina</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-purple">Rickettsia, Brucella, Lyme</span><span class="badge badge-amber">Acne, rosacea</span><span class="badge badge-blue">Atípicos + DSTs</span></div>
+          <div class="row">
+            <div class="info-box"><strong>Doxiciclina ★</strong><span>100mg 12/12h oral/IV. Rickettsiose: 100mg 12/12h × 7d. Clamídia: 100mg 12/12h × 7d. Acne: 100mg/d. Malária profilaxia: 100mg/d (d-2 ao d+4).</span></div>
+            <div class="info-box"><strong>Tigeciclina</strong><span>Reserva: 100mg ataque, 50mg 12/12h. Infecções pele/abd por MRSA/VRE/ESBL. Eficácia limítrofe em bacteremia — evitar como monoterapia sistêmica grave.</span></div>
+          </div>
+          <div class="warn-box">Contraindicada em gestantes e crianças &lt;8 anos (depósito em ossos/dentes). Tomar com água abundante, não deitar por 30 min (esofagite). Fotossensibilidade — protetor solar obrigatório. Não usar com antiácidos, ferro, cálcio (quelação).</div>
+        </div>
+      </div>
+
+      <!-- GUIA RÁPIDO POR SÍNDROME -->
+      <div class="card" data-tags="broad gp gn" data-text="pneumonia sepse ITU meningite endocardite celulite tratamento empirico">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Tratamento empírico por síndrome</div><div class="card-subtitle">PAC, HAP, ITU, meningite, sepse, pele/partes moles</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="sub-title">Pneumonia adquirida na comunidade (PAC)</div>
+          <div class="row">
+            <div class="info-box"><strong>Leve (ambulatorial)</strong><span>Amoxicilina 1g 8/8h OU azitromicina 500mg/d (atípico suspeito). CURB-65 0–1.</span></div>
+            <div class="info-box"><strong>Moderada (internação)</strong><span>Amox-clav 875/125 12/12h + azitromicina ou levofloxacino 750mg/d. CURB-65 2.</span></div>
+            <div class="info-box"><strong>Grave (UTI)</strong><span>Ceftriaxona 2g/d + azitromicina IV OU levofloxacino IV 750mg/d. CURB-65 3–5.</span></div>
+            <div class="info-box"><strong>Pseudomonas risco</strong><span>Pip-tazo 4,5g 6/6h OU cefepime 2g 8/8h + ciprofloxacino/aminoglicosídeo.</span></div>
+          </div>
+          <hr class="divider">
+          <div class="sub-title">Sepse hospitalar (sem foco definido)</div>
+          <p class="note">Vancomicina 25mg/kg + Pip-tazo 4,5g 6/6h IV (cobrir Gram+ MRSA + Gram-). Colher hemoculturas ANTES do antibiótico (não atrasar &gt;1h no choque séptico). Desescalonar em 48–72h pelo antibiograma.</p>
+          <hr class="divider">
+          <div class="sub-title">Meningite bacteriana (adulto)</div>
+          <p class="note">Ceftriaxona 2g 12/12h IV + Dexametasona 0,15mg/kg 6/6h × 4d (reduz sequelas neurológicas em Streptococcus pneumoniae). Acrescentar Ampicilina 2g 4/4h se &gt;50a ou imunossuprimido (Listeria). Suspeita de herpes: Aciclovir 10mg/kg 8/8h IV.</p>
+          <hr class="divider">
+          <div class="sub-title">ITU complicada/pielonefrite</div>
+          <p class="note">Ambulatorial: ciprofloxacino 500mg 12/12h × 7–10d ou TMP-SMX 1 comp. forte 12/12h × 7d (se sensibilidade local &gt;80%). Internação: ceftriaxona 1g/d IV. ESBL provável: ertapenem 1g/d.</p>
+          <hr class="divider">
+          <div class="sub-title">Celulite / erisipela</div>
+          <p class="note">Leve-mod sem purulência: Cefalexina 500mg 6/6h × 5–7d. Com purulência/abscesso: TMP-SMX (MRSA comunitário). Internação: cefazolina 1–2g 8/8h. Fasciite necrotizante: pip-tazo + clindamicina + vancomicina + cirurgia urgente.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ANTICONCEPCIONAIS -->
+  <div id="anti" class="section">
+    <div class="section-title">Anticoncepcionais — prescrição, populações especiais e cuidados</div>
+    <div id="anti-cards">
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Critérios de elegibilidade OMS — raciocínio central</div><div class="card-subtitle">Categorias 1 a 4 antes de qualquer prescrição</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="row-3">
+            <div class="info-box"><strong>Categoria 1</strong><span>Sem restrição — método pode ser usado sem restrições.</span></div>
+            <div class="info-box"><strong>Categoria 2</strong><span>Vantagens geralmente superam riscos — pode usar com acompanhamento.</span></div>
+            <div class="info-box"><strong>Categoria 3</strong><span>Riscos superam vantagens — usar apenas se sem alternativa; acompanhamento estreito.</span></div>
+          </div>
+          <div class="danger-box"><strong>Categoria 4:</strong> Risco inaceitável à saúde — método contraindicado. Ex: ACO combinado em lactante &lt;6 semanas, trombofilia de alto risco, TEV ativo, enxaqueca com aura + estrógeno.</div>
+          <div class="info-accent-box">Sempre verificar: pressão arterial, tabagismo, IMC, histórico de TVP/TEP, enxaqueca com aura, hepatopatia ativa, DM com complicações vasculares, e uso de fármacos indutores enzimáticos.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">ACO combinado (COC) — prescrição detalhada</div><div class="card-subtitle">Estrogênio + Progestogênio oral</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-teal">Pearl index: 0,3% uso perfeito</span><span class="badge badge-amber">TEV risco aumentado</span></div>
+          <div class="sub-title">Formulações e escolha</div>
+          <div class="row">
+            <div class="info-box"><strong>Monofásicas baixa dose</strong><span>EE 20–30µg + levonorgestrel, norgestimato ou desogestrel. Primeira escolha para a maioria das mulheres.</span></div>
+            <div class="info-box"><strong>EE 35µg + ciproterona</strong><span>Indicação: SOP com hiperandrogenismo, acne moderada-grave. Antiandrogênico potente. Maior risco TEV.</span></div>
+            <div class="info-box"><strong>Estradiol valerato</strong><span>Estradiol natural (não sintético). Menor efeito em hemostasia. Útil em mulheres com risco metabólico limítrofe.</span></div>
+            <div class="info-box"><strong>Início e esquema</strong><span>Iniciar no 1º dia do ciclo (Quick Start possível a qualquer dia — verificar gestação). Tomar mesmo horário diariamente.</span></div>
+          </div>
+          <div class="sub-title">Contraindicações absolutas (Categoria 4)</div>
+          <ul class="list">
+            <li>Enxaqueca com aura (qualquer idade)</li>
+            <li>TEV/TEP atual ou passado, trombofilia de alto risco</li>
+            <li>Tabagismo ≥15 cigarros/d e idade ≥35 anos</li>
+            <li>HAS descontrolada (≥160/100 mmHg) ou com dano vascular</li>
+            <li>Doença cardiovascular isquêmica, AVC, cardiopatia valvar complicada</li>
+            <li>Hepatopatia ativa grave, adenoma ou carcinoma hepático</li>
+            <li>Amamentação &lt;6 semanas pós-parto</li>
+            <li>Câncer de mama atual ou passado</li>
+          </ul>
+          <div class="warn-box"><strong>Interações medicamentosas:</strong> Rifampicina e anticonvulsivantes (carbamazepina, fenitoína, fenobarbital, topiramato &gt;200mg/d, oxcarbazepina) reduzem eficácia significativamente — usar método barreira adicional ou trocar para DIU. Antivirais HIV (ritonavir-boostados). Lamotrigina: COC reduz níveis séricos — pode precipitar crises.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Progestogênio isolado (POP, injetável, implante, DIU levonorgestrel)</div><div class="card-subtitle">Alternativa sem estrógeno — lactação, TVP, enxaqueca com aura</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="info-box"><strong>Minipílula (POP)</strong><span>Desogestrel 75µg/d: inibe ovulação em 97%. Levonorgestrel 30µg/d: espessamento muco. Tomar SEM interrupção, mesma hora diária (janela 3h para desogestrel, 3h para LNG).</span></div>
+            <div class="info-box"><strong>Injetável trimestral (DMPA)</strong><span>Medroxiprogesterona 150mg IM a cada 12 semanas. Pearl index: 0,3%. Risco: amenorreia, sangramento irregular, demora na recuperação da fertilidade (6–18 meses). Cautela em adolescentes: impacto na DMO.</span></div>
+            <div class="info-box"><strong>Implante subdérmico</strong><span>Etonogestrel 68mg. Validade 3 anos. Pearl index: 0,05%. Ideal para adolescentes, puérperas, não aderentes. Sangramento irregular nos primeiros meses.</span></div>
+            <div class="info-box"><strong>DIU levonorgestrel (Mirena/Kyleena)</strong><span>Mirena 52mg: validade 5–8 anos, terapêutico para endometriose e SUA. Kyleena 19,5mg: menor, indicada nulíparas. Amenorreia frequente — orientar paciente.</span></div>
+          </div>
+          <div class="ok-box">Progestogênio isolado: categoria 1 para enxaqueca com ou sem aura, lactação ≥6 semanas, TVP (exceto DMPA cat. 2 em TVP passado), tabagismo. Não aumenta risco trombótico arterial como o estrógeno.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">DIU de cobre (TCu380A)</div><div class="card-subtitle">Mais eficaz anticoncepcional reversível + anticoncepção de emergência</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-green">Pearl index: 0,1–0,6%</span><span class="badge badge-teal">Validade 10–12 anos</span><span class="badge badge-blue">Hormonal livre</span></div>
+          <p class="note">Mecanismo: cobre é espermicida + altera muco + endométrio hostil. Inserção de preferência no período menstrual (facilidade técnica e exclusão de gestação). Pode ser inserido em qualquer fase do ciclo (confirmar beta-hCG negativo).</p>
+          <div class="sub-title">Indicações específicas</div>
+          <ul class="list"><li>Escolha de mulheres que não desejam hormônios</li><li>Anticoncepção de emergência até 5 dias após relação (Pearl index &lt;0,1%)</li><li>Lactante — sem restrições</li><li>Pós-aborto imediato ou pós-parto (inserção imediata ou tardio &gt;4 semanas)</li></ul>
+          <div class="warn-box">Efeitos adversos: dismenorreia e sangramento aumentado (especialmente 1º ano). Contraindicação: doença inflamatória pélvica ativa, cavidade uterina distorcida (mioma), cervicite não tratada. Revisar em 4–6 semanas após inserção. DIU não protege contra ISTs.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Adolescentes — prescrição e particularidades</div><div class="card-subtitle">Sigilo, desenvolvimento, anticoncepção de longo prazo</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="info-accent-box"><strong>Autonomia e sigilo:</strong> Adolescentes têm direito ao sigilo médico para anticoncepção (ECA, CFM). Não é necessário consentimento dos pais para prescrição. Orientar sobre ISTs concomitantemente — dupla proteção.</div>
+          <div class="sub-title">Método de primeira escolha</div>
+          <p class="note">LARC (long-acting reversible contraception) são os mais recomendados: implante de etonogestrel ou DIU (hormonal ou cobre). Maior eficácia, não dependem de aderência. Endossados pelo CDC, OMS e FEBRASGO para adolescentes.</p>
+          <div class="sub-title">COC em adolescentes</div>
+          <p class="note">Seguro após menarca estabelecida. Preferir baixa dose de EE (20µg). Efeito positivo em dismenorreia, acne e regularização do ciclo. Verificar PA antes. Orientar sobre interações com anticonvulsivantes em epiléticas.</p>
+          <div class="warn-box"><strong>DMPA em adolescentes:</strong> Usar com cautela — impacto na densidade mineral óssea. Se usar: suplementar cálcio e vitamina D, limitar a 2 anos consecutivos quando possível. Boa opção quando aderência é o principal problema.</div>
+          <div class="sub-title">Perguntas para a consulta</div>
+          <ul class="list"><li>Vida sexual ativa? Frequência? Parceiro(s) fixo(s)?</li><li>Uso de preservativo — orientar dupla proteção</li><li>Histórico de ISTs, exames preventivos</li><li>Medicações de uso contínuo (valproato, lamotrigina)</li><li>Tabagismo, álcool</li></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">SOP — Síndrome dos Ovários Policísticos</div><div class="card-subtitle">Tratamento anticoncepcional + metabólico integrado</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="tag-row"><span class="badge badge-purple">Hiperandrogenismo</span><span class="badge badge-amber">Resistência insulínica</span><span class="badge badge-blue">Infertilidade</span></div>
+          <div class="sub-title">Objetivo do tratamento anticoncepcional na SOP</div>
+          <p class="note">1) Controle do hiperandrogenismo (acne, hirsutismo, alopecia); 2) Regulação menstrual; 3) Prevenção de hiperplasia endometrial (proteção progestogênica).</p>
+          <div class="row">
+            <div class="info-box"><strong>COC de escolha</strong><span>EE 30–35µg + progestogênio antiandrogênico: ciproterona 2mg (Diane-35), drospirenona 3mg (Yasmin), clormadinona. Avaliar perfil de TEV.</span></div>
+            <div class="info-box"><strong>Metformina</strong><span>Não é anticoncepcional, mas essencial na SOP com resistência insulínica. 500mg 8/8h → 850mg 12/12h. Potencializa resposta à indução da ovulação.</span></div>
+          </div>
+          <div class="sub-title">Quando não deseja contracepção</div>
+          <p class="note">Progesterona micronizada 200mg 12/14d/mês para proteção endometrial em amenorreia. Espironolactona 50–100mg/d para hiperandrogenismo sem COC (usar com anticoncepção pois é teratogênica).</p>
+          <div class="warn-box">Drospirenona: efeito antimineralocorticoide (leve diurético), porém risco TEV moderadamente elevado (comparável a desogestrel). Não usar em insuficiência renal ou uso de IECA/BRA (hipercalemia). Ciproterona: maior risco TEV entre os COC — preferir para formas graves de hiperandrogenismo.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Endometriose — contracepção e manejo</div><div class="card-subtitle">Supressão menstrual contínua e alívio da dor</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="info-accent-box">Objetivo: induzir amenorreia/hipomenorreia para reduzir lesões e dor. A contracepção hormonal é tratamento, não só prevenção.</div>
+          <div class="row">
+            <div class="info-box"><strong>COC contínuo (1ª linha)</strong><span>Uso contínuo (sem pausa) para amenorreia. Reduz dismenorreia e progressão. Qualquer COC baixa dose em regime contínuo é válido.</span></div>
+            <div class="info-box"><strong>DIU-LNG Mirena (1ª linha)</strong><span>Especialmente endometriose pélvica e adenomiose. Reduz dor, sangramento; induz amenorreia em 60% em 1 ano. Opção ao COC.</span></div>
+            <div class="info-box"><strong>Progestogênio oral contínuo</strong><span>Dienogeste 2mg/d (Visanne) — progestogênio específico para endometriose. Causa amenorreia e regressão das lesões. Aprovado para tratamento.</span></div>
+            <div class="info-box"><strong>Análogos GnRH (2ª linha)</strong><span>Leuprolida, goserelina — induzem menopausa artificial. Uso máx. 6 meses sem add-back. Add-back: tibolona 2,5mg ou estradiol baixo + progestogênio.</span></div>
+          </div>
+          <div class="warn-box">Endometrioma ovariano &gt;4cm: avaliação cirúrgica antes de planejar gestação. Dor refratária a progestogênios: avaliar cirurgia (laparoscopia). Não atrasar tratamento: endometriose progride.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" onclick="toggle(this)">
+          <div><div class="card-title">Gravidez — anticoncepção no pós-parto e situações especiais</div><div class="card-subtitle">Pós-parto, puerpério, amamentação</div></div>
+          <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="info-box"><strong>&lt;6 semanas pós-parto (lactante)</strong><span>Apenas progestogênio ou não-hormonal. COC contraindicado (cat. 4) — reduz produção de leite e risco TEV máximo neste período.</span></div>
+            <div class="info-box"><strong>6 sem–6 meses (amamentando)</strong><span>Progestogênio isolado cat. 1. COC cat. 3 — pode reduzir leite; usar apenas se outras opções esgotadas.</span></div>
+            <div class="info-box"><strong>&gt;6 meses (amamentando)</strong><span>COC cat. 2 — pode ser usado. Progestogênio continua cat. 1. DIU (cobre ou hormonal) inserido 4+ semanas pós-parto.</span></div>
+            <div class="info-box"><strong>Não amamentando</strong><span>A partir de 21 dias pós-parto: COC cat. 3 (risco TEV elevado 21–42d). Após 42 dias: cat. 1.</span></div>
+          </div>
+          <div class="sub-title">Anticoncepção de emergência</div>
+          <p class="note"><strong>Levonorgestrel 1,5mg:</strong> até 72h (eficácia 95% em 24h, 58% em 49–72h). Não é abortivo. Pode causar náuseas, spotting. <strong>Ulipristal 30mg (Ellaone):</strong> até 120h, superior ao LNG entre 72–120h. Evitar ACO hormonal 5d após (reduz eficácia). <strong>DIU de cobre:</strong> até 5d — método de emergência mais eficaz (99,9%).</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PACIENTE INTERNADO -->
+  <div id="intern" class="section">
+    <div class="section-title">Avaliação do paciente internado — além do FAST HUG</div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">FAST HUG — revisão e complemento</div><div class="card-subtitle">Base da avaliação diária em UTI e enfermaria</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="row-3">
+          <div class="info-box"><strong>F — Feeding</strong><span>Dieta enteral/parenteral? Via adequada? Meta calórica atingida? TNE iniciada em 24–48h em UTI.</span></div>
+          <div class="info-box"><strong>A — Analgesia</strong><span>Escala de dor (NRS, CPOT). Analgesia suficiente? Evitar subtratamento. Opioide: constipação, SNG, monitorar.</span></div>
+          <div class="info-box"><strong>S — Sedação</strong><span>RASS alvo -1 a 0 (UTI). Sedação leve preferível (SAT — despertar diário). Avaliar se necessário manter.</span></div>
+          <div class="info-box"><strong>T — Tromboembolia</strong><span>Profilaxia VTE: heparina SCF 5000UI 8/8h ou HBPM. Mecânica (meia compressiva, pneumáticas) se anticoagulação contraindicada.</span></div>
+          <div class="info-box"><strong>H — Head elevation</strong><span>Cabeceira 30–45° (prevenção PAV, DRGE). Exceção: choque refratário, cirurgia de coluna. Posição prona em SDRA grave (P/F &lt;150).</span></div>
+          <div class="info-box"><strong>U — Úlcera péptica</strong><span>Profilaxia IBP/H2: apenas em risco (VM &gt;48h, coagulopatia, grande queimado, politrauma). Não usar rotineiramente — aumenta risco HAP e C. diff.</span></div>
+          <div class="info-box"><strong>G — Glicemia</strong><span>Meta 140–180 mg/dL em UTI (NICE-SUGAR). Hipoglicemia &lt;70 piora desfechos. Insulina regular infusão contínua se glicemia persistente &gt;180.</span></div>
+        </div>
+        <div class="info-accent-box">FAST HUGS BID: extensão que adiciona <strong>B</strong>owel function, <strong>I</strong>ndwelling catheters removal (cateter urinário, acesso venoso), <strong>D</strong>e-escalation de antibióticos.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Avaliação neurológica e delírio</div><div class="card-subtitle">CAM-ICU, ICDSC — subdiagnosticado e com impacto em mortalidade</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <p class="note">Delírio ocorre em 60–80% dos pacientes em VM. Associado a maior mortalidade, tempo de VM e disfunção cognitiva pós-UTI.</p>
+        <div class="sub-title">Avaliação diária</div>
+        <ul class="checklist">
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>CAM-ICU</strong> (intubado) ou <strong>CAM</strong> (extubado): início agudo + flutuação + desatenção + pensamento desorganizado OU nível de consciência alterado = POSITIVO.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>RASS</strong> antes do CAM: se RASS -4/-5 = não testável (sedação profunda); alertar para necessitar de SAT.</span></li>
+          <li><i class="ti ti-alert-circle alert-icon" aria-hidden="true"></i><span>Investigar e remover causas: hipóxia, infecção, retenção urinária, constipação, dor, privação de sono, drogas (BZD, anticolinérgicos, opioides).</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Intervenções não-farmacológicas: reorientação frequente, luz natural, mobilização precoce, retirada de cateter, audição e visão (óculos/aparelho).</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Farmacológico: haloperidol 0,5–2mg IV/IM (delírio hiperativo grave). Quetiapina 25–50mg se mais sedação desejada. BZD PIORAM delírio — evitar exceto em abstinência.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Mobilização precoce e fisioterapia</div><div class="card-subtitle">Bundle A-F (ABCDEF) — reduz mortalidade e tempo de internação</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="info-box"><strong>A — Analgesia e Avaliação dor</strong><span>Protocolo analgesia-first (não sedação-first). NRS/CPOT.</span></div>
+          <div class="info-box"><strong>B — Despertar e Respiração</strong><span>SAT + SBT diariamente. Protocolo conjunto reduz dias de VM.</span></div>
+          <div class="info-box"><strong>C — Escolha sedação</strong><span>Sedação leve (RASS -1 a 0). Evitar BZD. Preferir propofol ou dexmedetomidina.</span></div>
+          <div class="info-box"><strong>D — Delírio</strong><span>CAM-ICU 2×/turno. Tratar causas reversíveis.</span></div>
+          <div class="info-box"><strong>E — Exercício precoce</strong><span>Mobilização ativa: sentar, posição ortostática e deambulação quando seguro (mesmo intubado). Evitar polineuropatia do doente crítico.</span></div>
+          <div class="info-box"><strong>F — Família</strong><span>Envolver família no cuidado. Reduz estresse e melhora comunicação prognóstica.</span></div>
+        </div>
+        <div class="ok-box">Mobilização precoce em VM: manter critérios de segurança — FiO2 &lt;0,6, PEEP &lt;10, dose vasopressora estável, ausência de nova arritmia. Suspender se: SpO2 &lt;88%, FC &gt;130 ou bradicardia sintomática.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Monitoramento hemodinâmico e fluidos</div><div class="card-subtitle">Além do volume — responsividade a fluidos e avaliação direcionada</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="sub-title">Responsividade a fluidos — não infundir às cegas</div>
+        <ul class="checklist">
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Passive leg raise (PLR):</strong> elevar MMII 45°, observar aumento de DC &gt;10% em 1 min (reversível, seguro em SDRA). Prediz resposta a fluido sem administrá-lo.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>VVP (variação de pressão de pulso) &gt;13%</strong> em VM controlada (sem arritmia, sem esforço respiratório) = responsivo a fluidos.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Mini-fluid challenge:</strong> 100–150mL em 1 min + avaliação de resposta de DC (ecocardiograma ou PiCCO).</span></li>
+          <li><i class="ti ti-alert-circle alert-icon" aria-hidden="true"></i><span>Pressão venosa central isolada NÃO prediz responsividade a fluidos — não usar como alvo de expansão.</span></li>
+        </ul>
+        <div class="sub-title">Avaliação ponto a ponto — sepse/choque</div>
+        <div class="row">
+          <div class="info-box"><strong>Macro-hemodinâmica</strong><span>PA média &gt;65 mmHg, FC, diurese &gt;0,5mL/kg/h, tempo de enchimento capilar &lt;3s.</span></div>
+          <div class="info-box"><strong>Perfusão tecidual</strong><span>Lactato sérico: meta &lt;2 mmol/L, clearance &gt;10% em 2h. SvO2/ScvO2 &gt;70%.</span></div>
+          <div class="info-box"><strong>Vasopressores</strong><span>Noradrenalina 1ª linha. Vasopressina 0,03 UI/min associada se dose &gt;0,25mcg/kg/min. Hidrocortisona 200mg/d se choque refratário (ACURASYS).</span></div>
+          <div class="info-box"><strong>Balanço hídrico</strong><span>Balanço positivo acumulado &gt;3L associado a pior desfecho. Fase de rescussitação (primeiras 6–12h) vs fase de desrescussitação (diurético ou diálise).</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Ventilação mecânica — parâmetros e lesão pulmonar</div><div class="card-subtitle">Estratégia protetora — reduz mortalidade em SDRA e além</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="info-box"><strong>Volume corrente</strong><span>4–6 mL/kg de peso predito. Calculo: H(M) 50 + 0,91×(altura cm − 152,4); H(F) 45,5 + 0,91×(altura cm − 152,4).</span></div>
+          <div class="info-box"><strong>Pressão plateau</strong><span>&lt;30 cmH2O. Driving pressure = Pplat − PEEP &lt;15 cmH2O — preditor independente de mortalidade.</span></div>
+          <div class="info-box"><strong>PEEP</strong><span>Individualizar: tabela ARDS Network (FiO2-PEEP), manobra de recrutamento + decremental PEEP trial ou stress index. Geralmente 8–15 cmH2O em SDRA.</span></div>
+          <div class="info-box"><strong>SDRA grave (P/F &lt;150)</strong><span>Prona 16h/d (reduz mortalidade 32% — PROSEVA). Bloqueio neuromuscular 48h se SDRA moderado-grave precoce (evidência atual controversa).</span></div>
+        </div>
+        <div class="sub-title">Critérios para SBT (Spontaneous Breathing Trial)</div>
+        <ul class="checklist">
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Causa da VM em resolução, FiO2 ≤0,4–0,5, PEEP ≤5–8, sem vasopressor ou dose baixa, responsivo e cooperativo.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>SBT com PS 5–8 cmH2O ou tubo-T por 30–120 min. Falha: FR &gt;35, SpO2 &lt;90%, uso de musculatura acessória, agitação, PA &gt;180 ou &lt;90.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Índice de respiração rápida superficial (IRRS = FR/VC): &lt;105 = sucesso provável.</span></li>
+          <li><i class="ti ti-alert-circle alert-icon" aria-hidden="true"></i><span>Extubação: ter material para reintubação preparado. VNI pós-extubação reduz reintubação em alto risco (COPD, ICC, hipoxemia).</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Checklist de segurança diária — revisão de cateteres, medicações e metas</div><div class="card-subtitle">Prevenção de eventos adversos preveníveis</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="sub-title">Cateteres e dispositivos — rever diariamente</div>
+        <ul class="checklist">
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Cateter venoso central: indicação ainda presente? Sinais de infecção local? Tempo de inserção. Troca por suspeita de ICSRC &gt;72h após troca com guia (não rotineiramente).</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Cateter urinário: indicação presente (débito urinário, retenção, cirurgia pélvica, úlcera de pressão)? Retirar assim que possível — cada dia adicional aumenta risco de ITU.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>SNE/SNGs: posição confirmada? Resíduo gástrico &gt;500mL em 6h = suspender dieta por 4h, verificar posição, procinético.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Drenos: débito, aspecto, funcionamento. Indicação de retirada?</span></li>
+        </ul>
+        <div class="sub-title">Medicações — revisão diária obrigatória</div>
+        <ul class="checklist">
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Desescalonamento de antibiótico: revisar cultura e antibiograma diariamente após 48–72h. Checar critérios de suspensão (PCT, resolução clínica).</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Ajuste renal: creatinina diária. Recalcular dose de antibióticos, analgésicos, anticoagulantes.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Interações medicamentosas: poli-farmácia é regra em UTI — verificar QT, interações CYP3A4, risco serotonérgico.</span></li>
+          <li><i class="ti ti-alert-circle alert-icon" aria-hidden="true"></i><span>Medicamentos de alta vigilância: insulina, anticoagulantes, vasopressores, eletrólitos hipertônicos — dupla checagem antes de administrar.</span></li>
+          <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span>Reconciliação medicamentosa: manter ou suspender medicações crônicas? Betabloqueador em cardiopata não deve ser suspenso abruptamente.</span></li>
+        </ul>
+        <div class="sub-title">Metas clínicas diárias</div>
+        <div class="row-3">
+          <div class="info-box"><strong>Temperatura</strong><span>Febre &gt;38,3°C: investigar foco, colher culturas. Não tratar febre isolada sem investigação. Hipotermia &lt;36°C: pior prognóstico.</span></div>
+          <div class="info-box"><strong>Eletrólitos</strong><span>K+ 3,5–5,0. Mg2+ &gt;0,8 (essencial para ritmo). Fosfato &gt;0,8 (fraqueza muscular, falha no desmame). Repor ativamente.</span></div>
+          <div class="info-box"><strong>Hemoglobina</strong><span>Meta Hb: transfusão se &lt;7g/dL (estável); &lt;8g/dL (cardiopata isquêmico). Não transfundir por número — avaliar clínica.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header" onclick="toggle(this)">
+        <div><div class="card-title">Nutrição terapia intensiva</div><div class="card-subtitle">Timing, vias, metas calórico-proteicas</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="info-box"><strong>Quando iniciar</strong><span>EN precoce (24–48h) em pacientes hemodinamicamente estáveis. Não iniciar em choque não controlado, isquemia mesentérica, obstrução intestinal.</span></div>
+          <div class="info-box"><strong>Meta calórica</strong><span>Fase aguda precoce: hipocalórica permissiva 50–70% da meta. Fase crônica: 25–30 kcal/kg/d. Calorimetria indireta: padrão ouro.</span></div>
+          <div class="info-box"><strong>Meta proteica</strong><span>1,2–2,0 g/kg/d (crítico grave: até 2,5g/kg/d). Balanço nitrogenado negativo correlaciona com sarcopenia e maior mortalidade.</span></div>
+          <div class="info-box"><strong>NP vs NE</strong><span>NE sempre que trato GI funcional. NP complementar se meta NE não atingida após 3–7d. NP exclusiva: pancreatite grave, fístula de alto débito, íleo prolongado.</span></div>
+        </div>
+        <div class="warn-box"><strong>Síndrome de realimentação:</strong> Risco em desnutridos graves — hipofosfatemia, hipocalemia, hipomagnesemia na 1ª semana. Iniciar caloria 10 kcal/kg/d com monitorização eletrólitos diária, suplementar proativamente.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+<!-- ══════════════════════════════════════════════════
+     ESCALAS NEUROLÓGICAS
+══════════════════════════════════════════════════ -->
+<div id="escalas" class="section">
+  <div class="section-title">Escalas Neurológicas — Glasgow, NIHSS, CURB-65/75</div>
+
+  <!-- GLASGOW -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Escala de Coma de Glasgow (ECG)</div><div class="card-subtitle">Abertura ocular + Resposta verbal + Resposta motora = 3–15</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row-3">
+        <div class="info-box"><strong>Abertura Ocular (E)</strong><span>4 — Espontânea<br>3 — À voz (comando)<br>2 — À dor<br>1 — Ausente</span></div>
+        <div class="info-box"><strong>Resposta Verbal (V)</strong><span>5 — Orientado<br>4 — Confuso<br>3 — Palavras inapropriadas<br>2 — Sons incompreensíveis<br>1 — Ausente</span></div>
+        <div class="info-box"><strong>Resposta Motora (M)</strong><span>6 — Obedece comando<br>5 — Localiza dor<br>4 — Flexão normal (retirada)<br>3 — Flexão anormal (decorticação)<br>2 — Extensão (descerebração)<br>1 — Ausente</span></div>
+      </div>
+      <div class="sub-title">Interpretação e conduta clínica</div>
+      <div class="row">
+        <div class="info-box"><strong>GCS 13–15 — Leve</strong><span>TCE leve. Observação, TC crânio se critérios (perda consciência, amnésia, cefaleia intensa, vômitos). Alta criteriosa.</span></div>
+        <div class="info-box"><strong>GCS 9–12 — Moderado</strong><span>TCE moderado. Internação obrigatória, TC crânio, avaliação neurocirúrgica, monitoramento neurológico seriado.</span></div>
+        <div class="info-box"><strong>GCS ≤8 — Grave</strong><span>Intubação orotraqueal (proteção de via aérea). TC crânio urgente. UTI, monitoramento de PIC se indicado. Neurocirurgia.</span></div>
+        <div class="info-box"><strong>GCS = 3 — Mínimo</strong><span>Investigar pupila, reflexos de tronco, lesão estrutural vs metabólica. Excluir intoxicação, hipoglicemia antes de definir prognóstico.</span></div>
+      </div>
+      <div class="sub-title">Pontos críticos e armadilhas</div>
+      <ul class="list">
+        <li><strong>Intubado:</strong> registrar como GCS(T) ou "V = 1T". Nunca inferir E+V+M sem informação real.</li>
+        <li><strong>Afasia:</strong> não penalizar V erroneamente em AVE. Distinguir afasia de confusão.</li>
+        <li><strong>Sedados/paralisados:</strong> GCS não aplicável — registrar contexto.</li>
+        <li><strong>Olho protético/edema palpebral:</strong> registrar como "N/A" para abertura ocular.</li>
+        <li><strong>Decorticação (M3):</strong> lesão acima do mesencéfalo. <strong>Descerebração (M2):</strong> lesão de tronco — pior prognóstico.</li>
+        <li><strong>Pupilas:</strong> não fazem parte do GCS — avaliar separadamente. Midríase unilateral fixa = herniação transtentorial até prova em contrário.</li>
+        <li>Queda ≥2 pontos no GCS = deterioração neurológica — TC e avaliação neurocirúrgica imediatas.</li>
+      </ul>
+      <div class="warn-box"><strong>GCS não substitui exame neurológico completo.</strong> Documenta nível de consciência mas não localiza lesão. Pupilas, reflexos do tronco (óculo-cefálico, córneo-palpebral) e padrão respiratório completam a avaliação de lesão estrutural.</div>
+    </div>
+  </div>
+
+  <!-- NIHSS -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">NIHSS — NIH Stroke Scale</div><div class="card-subtitle">11 itens — 0 a 42 pontos — triagem e elegibilidade trombolítica</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>1a. Nível de consciência</strong><span>0 Alerta / 1 Sonolento / 2 Estuporoso / 3 Coma</span></div>
+        <div class="info-box"><strong>1b. Orientação (2 perguntas)</strong><span>0 Ambas corretas / 1 Uma correta / 2 Nenhuma</span></div>
+        <div class="info-box"><strong>1c. Comandos (2 ordens)</strong><span>0 Ambas / 1 Uma / 2 Nenhuma</span></div>
+        <div class="info-box"><strong>2. Olhar conjugado</strong><span>0 Normal / 1 Desvio parcial / 2 Desvio forçado ou paralisia</span></div>
+        <div class="info-box"><strong>3. Campo visual</strong><span>0 Normal / 1 Hemianopsia parcial / 2 Hemianopsia completa / 3 Cegueira bilateral</span></div>
+        <div class="info-box"><strong>4. Paralisia facial</strong><span>0 Normal / 1 Leve / 2 Parcial (face inf.) / 3 Completa uni ou bilateral</span></div>
+        <div class="info-box"><strong>5. Força MMSS (cada lado)</strong><span>0 Sem queda / 1 Queda em 10s / 2 Esforço vs gravidade / 3 Sem esforço / 4 Sem movimento</span></div>
+        <div class="info-box"><strong>6. Força MMII (cada lado)</strong><span>0 Sem queda (5s) / 1 Queda / 2 Esforço vs gravidade / 3 Sem esforço / 4 Sem movimento</span></div>
+        <div class="info-box"><strong>7. Ataxia de membros</strong><span>0 Ausente / 1 Um membro / 2 Dois membros (índice-nariz + calcanhar-joelho)</span></div>
+        <div class="info-box"><strong>8. Sensibilidade</strong><span>0 Normal / 1 Perda leve-moderada / 2 Perda severa ou bilateral</span></div>
+        <div class="info-box"><strong>9. Linguagem/Afasia</strong><span>0 Normal / 1 Afasia leve / 2 Afasia grave / 3 Mudo/global</span></div>
+        <div class="info-box"><strong>10. Disartria</strong><span>0 Normal / 1 Leve-moderada / 2 Grave / UN = intubado</span></div>
+        <div class="info-box"><strong>11. Extinção/Negligência</strong><span>0 Sem anormalidade / 1 Em uma modalidade / 2 Em mais de uma</span></div>
+      </div>
+      <div class="sub-title">Interpretação e elegibilidade trombolítica</div>
+      <div class="row">
+        <div class="info-box"><strong>NIHSS 0–4 — Leve</strong><span>Pode ser candidato a trombólise se déficit incapacitante. Circulação anterior: avaliar caso a caso.</span></div>
+        <div class="info-box"><strong>NIHSS 5–14 — Moderado</strong><span>Zona habitual de maior benefício trombolítico (rtPA 0,9mg/kg IV, máx 90mg). Janela ≤4,5h.</span></div>
+        <div class="info-box"><strong>NIHSS 15–24 — Grave</strong><span>Alto risco de transformação hemorrágica. Considerar trombectomia mecânica se grande vaso ocluído (ASPECTS ≥6, NIHSS ≥6).</span></div>
+        <div class="info-box"><strong>NIHSS ≥25 — Muito grave</strong><span>Trombólise com risco elevado. Trombectomia mecânica até 24h se penumbra viável (DAWN/DEFUSE-3).</span></div>
+      </div>
+      <div class="warn-box"><strong>Antes do rtPA verificar:</strong> PA &lt;185/110 mmHg (controlar com labetalol ou nicardipina). Glicemia 50–400 mg/dL. Plaquetas &gt;100.000. INR &lt;1,7. Sem sangramento ativo ou cirurgia recente ≤14d. TC sem hemorragia. Anticoagulante oral pleno = contraindicação relativa (verificar protocolo).</div>
+    </div>
+  </div>
+
+  <!-- CURB-65 e CURB-75 -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">CURB-65 e CURB-75 — Pneumonia</div><div class="card-subtitle">Predição de mortalidade e local de tratamento na PAC</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>C — Confusão mental</strong><span>Nova desorientação tempo/espaço ou GCS &lt;15. 1 ponto.</span></div>
+        <div class="info-box"><strong>U — Ureia &gt;43 mg/dL</strong><span>(BUN &gt;19 mg/dL). Indica comprometimento renal. 1 ponto.</span></div>
+        <div class="info-box"><strong>R — FR ≥30 irpm</strong><span>Taquipneia como marcador de gravidade respiratória. 1 ponto.</span></div>
+        <div class="info-box"><strong>B — PA baixa</strong><span>PAS &lt;90 mmHg ou PAD ≤60 mmHg. Hipotensão = choque. 1 ponto.</span></div>
+        <div class="info-box"><strong>65 — Idade ≥65 anos</strong><span>Fator de risco independente. 1 ponto.</span></div>
+        <div class="info-box"><strong>75 — Variação CURB-75</strong><span>Substitui "65" por idade ≥75 anos. Mais específico em idosos com ≥75a como ponto de corte.</span></div>
+      </div>
+      <div class="sub-title">Pontuação e conduta</div>
+      <div class="row">
+        <div class="info-box"><strong>0–1 — Baixo risco</strong><span>Mortalidade ~1,5%. Tratamento ambulatorial seguro. Amoxicilina oral ± reavaliação em 48h.</span></div>
+        <div class="info-box"><strong>2 — Moderado</strong><span>Mortalidade ~9,2%. Internação hospitalar ou observação 24h. Antibioticoterapia EV ou oral supervisionada.</span></div>
+        <div class="info-box"><strong>3–4 — Alto risco</strong><span>Mortalidade ~22%. Internação hospitalar com monitoramento. Avaliar UTI.</span></div>
+        <div class="info-box"><strong>5 — Muito alto</strong><span>Mortalidade &gt;57%. UTI obrigatória. Considerar VM precoce, vasopressores.</span></div>
+      </div>
+      <div class="sub-title">PSI/PORT — alternativa mais complexa</div>
+      <p class="note">O PSI (Pneumonia Severity Index) é mais preciso mas exige mais variáveis (20 itens). Usar em hospitais com recursos; CURB-65 é mais prático na emergência. CURB-75 é preferido em populações mais idosas onde 65–74a têm risco similar ao geral.</p>
+      <div class="warn-box"><strong>Limitações:</strong> CURB-65 não captura satO₂, extensão radiológica, comorbidades específicas (imunossupressão, asplenia). Complementar sempre com julgamento clínico, SpO₂ e achados radiológicos. PAC bilateral extensa = considerar UTI independente do CURB.</div>
+    </div>
+  </div>
+
+  <!-- CHA2DS2-VASc -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">CHA₂DS₂-VASc — Risco tromboembólico na FA</div><div class="card-subtitle">Anticoagulação na fibrilação atrial não valvar</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>C — ICC / FE ≤40%</strong><span>1 ponto</span></div>
+        <div class="info-box"><strong>H — Hipertensão</strong><span>1 ponto</span></div>
+        <div class="info-box"><strong>A₂ — Idade ≥75 anos</strong><span>2 pontos</span></div>
+        <div class="info-box"><strong>D — Diabetes mellitus</strong><span>1 ponto</span></div>
+        <div class="info-box"><strong>S₂ — AVC/AIT/TEE prévio</strong><span>2 pontos</span></div>
+        <div class="info-box"><strong>V — Doença vascular</strong><span>IAM, DAP, placa aórtica. 1 ponto.</span></div>
+        <div class="info-box"><strong>A — Idade 65–74 anos</strong><span>1 ponto</span></div>
+        <div class="info-box"><strong>Sc — Sexo feminino</strong><span>1 ponto (modificador de risco, não isolado)</span></div>
+      </div>
+      <div class="sub-title">Conduta por pontuação</div>
+      <div class="row">
+        <div class="info-box"><strong>0 pontos (H) / 1 (M)</strong><span>Baixo risco. Sem anticoagulação. Reavaliar anualmente.</span></div>
+        <div class="info-box"><strong>1 ponto (H) / 2 (M)</strong><span>Anticoagulação pode ser considerada (DOACs preferíveis). Individualizar risco vs benefício.</span></div>
+        <div class="info-box"><strong>≥2 (H) / ≥3 (M)</strong><span>Anticoagulação indicada. DOACs (rivaroxabana, apixabana, dabigatrana, edoxabana) preferíveis ao warfarin.</span></div>
+      </div>
+      <div class="sub-title">DOACs — doses padrão em FA</div>
+      <div class="row">
+        <div class="info-box"><strong>Apixabana</strong><span>5mg 12/12h. Reduzir para 2,5mg 12/12h se ≥2 critérios: ≥80a, peso ≤60kg, Cr ≥1,5mg/dL.</span></div>
+        <div class="info-box"><strong>Rivaroxabana</strong><span>20mg/d com jantar. Dose reduzida: 15mg/d se ClCr 15–49.</span></div>
+        <div class="info-box"><strong>Dabigatrana</strong><span>150mg 12/12h. 110mg 12/12h se ≥80a, risco hemorrágico, ou + verapamil. Evitar se ClCr &lt;30.</span></div>
+        <div class="info-box"><strong>Edoxabana</strong><span>60mg/d. Reduzir para 30mg/d se ClCr 15–50, peso ≤60kg, ou inibidores P-gp.</span></div>
+      </div>
+      <div class="warn-box"><strong>HAS-BLED ≥3</strong> = alto risco hemorrágico — NÃO é contraindicação à anticoagulação, mas sinaliza que fatores corrigíveis devem ser tratados (PA, antiagregantes, álcool, AINEs). Avaliar risco-benefício formal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SCORES UTI — SOFA E APACHE
+══════════════════════════════════════════════════ -->
+<div id="scores" class="section">
+  <div class="section-title">Scores de Gravidade em UTI — SOFA e APACHE II</div>
+
+  <!-- SOFA -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">SOFA — Sequential Organ Failure Assessment</div><div class="card-subtitle">Disfunção orgânica, diagnóstico de sepse e prognóstico</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="sub-title">Componentes (0–4 pontos cada — máximo 24)</div>
+      <div class="row">
+        <div class="info-box"><strong>Respiratório — PaO₂/FiO₂</strong><span>0: ≥400 | 1: 300–399 | 2: 200–299 | 3: 100–199 (com VM) | 4: &lt;100 (com VM)</span></div>
+        <div class="info-box"><strong>Coagulação — Plaquetas (×10³)</strong><span>0: ≥150 | 1: 100–149 | 2: 50–99 | 3: 20–49 | 4: &lt;20</span></div>
+        <div class="info-box"><strong>Hepático — Bilirrubina (mg/dL)</strong><span>0: &lt;1,2 | 1: 1,2–1,9 | 2: 2,0–5,9 | 3: 6,0–11,9 | 4: ≥12,0</span></div>
+        <div class="info-box"><strong>Cardiovascular — Vasopressores</strong><span>0: PAM ≥70 | 1: PAM &lt;70 | 2: Dopa ≤5 ou Dobu | 3: Dopa &gt;5 ou Nora ≤0,1 | 4: Dopa &gt;15 ou Nora &gt;0,1 (mcg/kg/min)</span></div>
+        <div class="info-box"><strong>Neurológico — GCS</strong><span>0: 15 | 1: 13–14 | 2: 10–12 | 3: 6–9 | 4: &lt;6</span></div>
+        <div class="info-box"><strong>Renal — Creatinina ou diurese</strong><span>0: &lt;1,2 | 1: 1,2–1,9 | 2: 2,0–3,4 | 3: 3,5–4,9 ou &lt;500mL/d | 4: &gt;5,0 ou &lt;200mL/d</span></div>
+      </div>
+      <div class="sub-title">Interpretação e critérios de sepse (Sepsis-3)</div>
+      <div class="row">
+        <div class="info-box"><strong>Diagnóstico de Sepse</strong><span>Infecção suspeita/confirmada + SOFA ≥2 pontos (ou aumento ≥2 em relação ao basal). Critério Sepsis-3 (2016).</span></div>
+        <div class="info-box"><strong>Choque séptico</strong><span>Sepse + vasopressor para PAM ≥65 + lactato &gt;2 mmol/L após ressuscitação adequada. Mortalidade &gt;40%.</span></div>
+        <div class="info-box"><strong>SOFA &lt;6</strong><span>Mortalidade hospitalar ~10%. Monitoramento; identificar e tratar foco infeccioso.</span></div>
+        <div class="info-box"><strong>SOFA ≥11</strong><span>Mortalidade &gt;50%. Discutir com família, metas de cuidado, limitação de suporte se refratário.</span></div>
+      </div>
+      <div class="sub-title">qSOFA — triagem rápida fora da UTI</div>
+      <p class="note">3 variáveis: FR ≥22, alteração do estado mental (GCS &lt;15), PAS ≤100 mmHg. qSOFA ≥2 = alto risco de desfecho adverso. Sensibilidade menor que SOFA para diagnóstico de sepse — usar para alertar, não para excluir.</p>
+      <div class="warn-box"><strong>Delta SOFA:</strong> aumento de ≥2 pontos em relação ao basal é o critério diagnóstico de sepse — não apenas o valor absoluto. Pacientes com SOFA basal elevado (DRC, DPOC, hepatopata) requerem atenção ao contexto.</div>
+    </div>
+  </div>
+
+  <!-- APACHE II -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">APACHE II — Acute Physiology and Chronic Health Evaluation</div><div class="card-subtitle">Score de admissão em UTI — 0 a 71 pontos</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="sub-title">Componentes</div>
+      <div class="row">
+        <div class="info-box"><strong>APS (Acute Physiology Score)</strong><span>12 variáveis fisiológicas: Temperatura, PAM, FC, FR, Oxigenação (PaO₂ ou A-a gradiente), pH arterial, Na, K, Creatinina, Hematócrito, Leucócitos, GCS. Cada variável: 0–4 pontos conforme desvio do normal. APS máx: 60 pontos.</span></div>
+        <div class="info-box"><strong>Idade</strong><span>&lt;44: 0 pts | 45–54: 2 pts | 55–64: 3 pts | 65–74: 5 pts | ≥75: 6 pts</span></div>
+        <div class="info-box"><strong>Doença crônica</strong><span>Imunocomprometido, cirrose Child C, DPOC grave, ICC IV, IR crônica em diálise: +5 pts (cirúrgica eletiva) ou +2 pts (não cirúrgica/emergência).</span></div>
+        <div class="info-box"><strong>Diagnóstico principal</strong><span>Categoria de admissão modifica mortalidade estimada (fórmula logística). APACHE II =  APS + Idade + Doença crônica.</span></div>
+      </div>
+      <div class="sub-title">Mortalidade estimada (valores aproximados)</div>
+      <div class="row">
+        <div class="info-box"><strong>APACHE II 0–9</strong><span>Mortalidade estimada ~4%. Baixa complexidade.</span></div>
+        <div class="info-box"><strong>APACHE II 10–19</strong><span>~15%. Monitoramento intensivo necessário.</span></div>
+        <div class="info-box"><strong>APACHE II 20–29</strong><span>~40%. Alta complexidade. Definir metas de cuidado.</span></div>
+        <div class="info-box"><strong>APACHE II ≥30</strong><span>~75–85%. Considerar cuidados paliativos/limitação de suporte conforme contexto e vontade do paciente/família.</span></div>
+      </div>
+      <div class="ok-box"><strong>Uso prático:</strong> APACHE II serve para benchmarking da UTI e comparação de desfechos entre populações. Para prognóstico individual, combinar com SOFA, evolução clínica e julgamento clínico. Nunca usar isoladamente para decisões de limitação de suporte.</div>
+      <div class="sub-title">SAPS 3 e outros scores</div>
+      <p class="note">SAPS 3 (Simplified Acute Physiology Score 3): coletado no momento de admissão na UTI — mais preciso para calibração global. SOFA dinâmico (evolução diária) supera APACHE na predição de mortalidade ao longo da internação. Usar APACHE na admissão, SOFA diariamente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     INTERAÇÕES MEDICAMENTOSAS
+══════════════════════════════════════════════════ -->
+<div id="interacoes" class="section">
+  <div class="section-title">Interações Medicamentosas — As mais comuns e perigosas</div>
+  <input class="search-bar" id="int-search" placeholder="Buscar medicamento ou mecanismo..." oninput="filterInteracoes()">
+
+  <div id="int-cards">
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Anticoagulantes × Outros — Grupo de alto risco</div><div class="card-subtitle">Warfarina, heparinas e DOACs — interações críticas</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>1. Warfarina + AINEs</strong><span><em>Risco:</em> sangramento grave (inibição plaquetária + INR elevado).<br><em>Alternativa:</em> Paracetamol 500–1000mg se analgesia necessária. Monitorar INR.</span></div>
+        <div class="info-box"><strong>2. Warfarina + Fluconazol/Azólicos</strong><span><em>Risco:</em> inibição CYP2C9 → INR supraterapêutico → hemorragia.<br><em>Alternativa:</em> Reduzir dose warfarina 30–50% + monitorar INR 2–3× semana. Substituir fluconazol se possível.</span></div>
+        <div class="info-box"><strong>3. Warfarina + Antibióticos (amplo espectro)</strong><span><em>Risco:</em> redução da flora intestinal produtora de vitamina K → INR elevado.<br><em>Conduta:</em> Monitorar INR 48–72h após início ATB. Ajustar dose.</span></div>
+        <div class="info-box"><strong>4. Warfarina + Carbamazepina/Fenitoína</strong><span><em>Risco:</em> indução CYP → redução de efeito anticoagulante → trombose.<br><em>Alternativa:</em> Trocar para DOAC ou aumentar dose warfarina + monitoramento rigoroso de INR.</span></div>
+        <div class="info-box"><strong>5. DOACs + Inibidores P-gp/CYP3A4 (ritonavir, cetoconazol)</strong><span><em>Risco:</em> aumento dos níveis plasmáticos do DOAC → sangramento.<br><em>Alternativa:</em> Substituir para warfarina (monitorável). Reduzir dose DOAC se incontornável (ver bula).</span></div>
+        <div class="info-box"><strong>6. Heparina + AAS dose plena</strong><span><em>Risco:</em> sangramento aditivo. <br><em>Conduta:</em> AAS 100mg/d geralmente aceito. Dose antiagregante plena exige monitoramento.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">QT Longo — Combinações proibidas e de alto risco</div><div class="card-subtitle">Arritmias ventriculares e risco de torsades de pointes</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="ok-box">Calcular QTc (Bazett: QT/√RR). Risco ↑ se QTc &gt;450ms (H) ou &gt;470ms (M). Uso concomitante de dois prolongadores = risco multiplicado.</div>
+      <div class="row">
+        <div class="info-box"><strong>7. Azitromicina + Haloperidol</strong><span><em>Risco:</em> prolongamento QTc aditivo → torsades. Comum em UTI/idosos.<br><em>Alternativa:</em> Claritromicina IV se necessário (mesmo risco), ou doxiciclina. Quetiapina &lt;50mg como alternativa ao haloperidol em delirium leve.</span></div>
+        <div class="info-box"><strong>8. Metadona + Fluconazol</strong><span><em>Risco:</em> QTc muito prolongado + aumento metadona (CYP3A4).<br><em>Alternativa:</em> Monitorar ECG diariamente, buprenorfina como substituto se possível.</span></div>
+        <div class="info-box"><strong>9. Amiodarona + Quinolonas (moxifloxacino)</strong><span><em>Risco:</em> QTc prolongado grave — dois potentes prolongadores.<br><em>Alternativa:</em> Levofloxacino tem menor risco de QTc que moxifloxacino. Substituir amiodarona por metoprolol se possível.</span></div>
+        <div class="info-box"><strong>10. Ondansetrona + Antidepressivos (ISRS, TCA)</strong><span><em>Risco:</em> QTc prolongado + síndrome serotoninérgica com ISRS.<br><em>Alternativa:</em> Metoclopramida (outro risco: extrapiramidal) ou domperidona em doses baixas.</span></div>
+        <div class="info-box"><strong>11. Cloroquina/Hidroxicloroquina + Azitromicina</strong><span><em>Risco:</em> QTc prolongado severo — mortes documentadas.<br><em>Alternativa:</em> Evitar combinação. Se imprescindível: monitoramento ECG contínuo.</span></div>
+        <div class="info-box"><strong>12. Antifúngicos azólicos + Pimozida/Cisaprida</strong><span><em>Risco:</em> QTc grave → arritmia fatal. Interação absoluta.<br><em>Alternativa:</em> Trocar cisaprida por metoclopramida. Pimozida: contraindicação absoluta com azólicos.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Serotonina e SNC — Síndrome Serotoninérgica e Depressão do SNC</div><div class="card-subtitle">Interações com antidepressivos, opioides e outros</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="danger-box"><strong>Síndrome Serotoninérgica:</strong> Tríade — agitação/confusão + hipertermia + clonus/hiperreflexia. Emergência médica. Suspender todos os agentes serotoninérgicos. Ciproeptadina 4–12mg VO como antagonista 5-HT.</div>
+      <div class="row">
+        <div class="info-box"><strong>13. ISRS + Tramadol</strong><span><em>Risco:</em> síndrome serotoninérgica + convulsões.<br><em>Alternativa:</em> Paracetamol, dipirona, opioides não serotoninérgicos (morfina, fentanil) com cautela.</span></div>
+        <div class="info-box"><strong>14. IMAO + ISRS (ou qualquer serotoninérgico)</strong><span><em>Risco:</em> síndrome serotoninérgica fulminante → morte.<br><em>Alternativa:</em> Washout obrigatório: ISRS → IMAO = 5 meias-vidas; fluoxetina → IMAO = 5 semanas.</span></div>
+        <div class="info-box"><strong>15. Linezolida + ISRS/IRSN</strong><span><em>Risco:</em> linezolida é IMAO fraco → síndrome serotoninérgica.<br><em>Alternativa:</em> Suspender antidepressivo durante curso de linezolida. Usar daptomicina ou vancomicina se possível.</span></div>
+        <div class="info-box"><strong>16. Benzodiazepínico + Opioides</strong><span><em>Risco:</em> depressão respiratória sinérgica → parada respiratória. FDA black box.<br><em>Alternativa:</em> Evitar combinação. Se necessário: dose mínima efetiva, monitoramento SpO₂.</span></div>
+        <div class="info-box"><strong>17. Álcool + Benzodiazepínicos</strong><span><em>Risco:</em> depressão do SNC grave, coma, parada respiratória.<br><em>Conduta:</em> Orientação obrigatória ao paciente. Naloxona não reverte BZD — flumazenil 0,2mg IV (meia-vida curta).</span></div>
+        <div class="info-box"><strong>18. ISRS + AAS/AINEs</strong><span><em>Risco:</em> sangramento GI aumentado (inibição plaquetária via 5-HT + antiagregação).<br><em>Alternativa:</em> Omeprazol profilático se combinação inevitável.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Interações Cardiovasculares — Anti-hipertensivos, Antiarrítmicos e Estatinas</div><div class="card-subtitle">Hipotensão, bradicardia, miopatia e rabdomiólise</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>19. Estatinas + Claritromicina/Eritromicina</strong><span><em>Risco:</em> inibição CYP3A4 → níveis de estatina ↑↑ → rabdomiólise.<br><em>Alternativa:</em> Suspender temporariamente estatina ou usar azitromicina (não inibe CYP3A4). Pravastatina e rosuvastatina têm menor risco.</span></div>
+        <div class="info-box"><strong>20. Estatinas + Fluconazol/Itraconazol</strong><span><em>Risco:</em> mesmo mecanismo CYP3A4 → rabdomiólise.<br><em>Alternativa:</em> Dose máxima de sinvastatina é 10mg com fluconazol. Preferir pravastatina.</span></div>
+        <div class="info-box"><strong>21. Digoxina + Amiodarona</strong><span><em>Risco:</em> amiodarona aumenta digoxinemia 70–100% → toxicidade digitálica (náuseas, bradiarritmia, bloqueios).<br><em>Alternativa:</em> Reduzir dose digoxina 50% ao iniciar amiodarona. Monitorar nível sérico.</span></div>
+        <div class="info-box"><strong>22. Betabloqueador + Verapamil/Diltiazem IV</strong><span><em>Risco:</em> bradicardia grave, bloqueio AV total, parada cardíaca.<br><em>Alternativa:</em> Contraindicação relativa — não administrar IV concomitante. Se necessário, ter atropina e marca-passo disponíveis.</span></div>
+        <div class="info-box"><strong>23. IECA/BRA + Espironolactona + AINEs</strong><span><em>Risco:</em> "Tríplice whamsy" → hipercalemia grave, IRA, hipotensão.<br><em>Alternativa:</em> Monitorar K+ e creatinina. Substituir AINE por paracetamol. Evitar a combinação tripla.</span></div>
+        <div class="info-box"><strong>24. Sildenafila + Nitratos</strong><span><em>Risco:</em> hipotensão grave, refratária, fatal.<br><em>Alternativa:</em> Intervalo mínimo 24h (sildenafila/vardenafila) ou 48h (tadalafila) antes de nitrato. Emergência: fenilefrina (não nitratos).</span></div>
+        <div class="info-box"><strong>25. Metformina + Contraste iodado</strong><span><em>Risco:</em> IRA induzida por contraste → acúmulo de metformina → acidose lática.<br><em>Conduta:</em> Suspender metformina 48h antes (se risco renal). Reiniciar após 48h com creatinina estável.</span></div>
+        <div class="info-box"><strong>26. Aliskiren + IECA + BRA</strong><span><em>Risco:</em> hipercalemia, hipotensão, piora de função renal. Contraindicado em DM e DRC.<br><em>Alternativa:</em> Monoterapia ou associações aprovadas.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Interações Metabólicas — CYP450 e Transportadores</div><div class="card-subtitle">Inibidores e indutores enzimáticos — impacto em imunossupressores, anticonvulsivantes e mais</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="info-accent-box"><strong>Indutores CYP3A4 (reduzem níveis):</strong> Rifampicina, Carbamazepina, Fenitoína, Fenobarbital, Oxcarbazepina, Efavirenz, Erva de São João. <strong>Inibidores CYP3A4 (aumentam níveis):</strong> Cetoconazol, Itraconazol, Fluconazol, Claritromicina, Eritromicina, Ritonavir, Grapefruit.</div>
+      <div class="row">
+        <div class="info-box"><strong>27. Tacrolimus/Ciclosporina + Azólicos</strong><span><em>Risco:</em> CYP3A4 inibido → imunossupressor 3–5× elevado → nefrotoxicidade grave.<br><em>Alternativa:</em> Reduzir dose imunossupressor 50–75% + monitorar nível sérico diariamente.</span></div>
+        <div class="info-box"><strong>28. Tacrolimus + Rifampicina</strong><span><em>Risco:</em> indução CYP → níveis subterapêuticos → rejeição aguda.<br><em>Alternativa:</em> Substituir rifampicina por rifabutina (menor indução) + monitorar nível de tacrolimus.</span></div>
+        <div class="info-box"><strong>29. Fenitoína + Fluconazol</strong><span><em>Risco:</em> inibição CYP2C9 → toxicidade por fenitoína (nistagmo, ataxia, confusão).<br><em>Alternativa:</em> Monitorar nível sérico de fenitoína. Anfotericina como alternativa antifúngica.</span></div>
+        <div class="info-box"><strong>30. Carbamazepina + Contraceptivos orais</strong><span><em>Risco:</em> indução CYP → falha contraceptiva.<br><em>Alternativa:</em> DIU (hormonal ou cobre), implante. Não usar COC ou POP com carbamazepina.</span></div>
+        <div class="info-box"><strong>31. Rifampicina + Antiretrovirais (ITRNN/IP)</strong><span><em>Risco:</em> níveis subterapêuticos de ARV → falha virológica, resistência.<br><em>Alternativa:</em> Rifabutina 300mg/d como substituta. Ajustar dose ARV conforme protocolo TARV.</span></div>
+        <div class="info-box"><strong>32. Erva de São João + DOACs/Warfarina</strong><span><em>Risco:</em> indução P-gp e CYP3A4 → anticoagulante subterapêutico → trombose.<br><em>Alternativa:</em> Suspender erva de São João. Reforçar anamnese de fitoterápicos.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Interações Renais, Eletrolíticas e Antibióticos</div><div class="card-subtitle">Nefrotoxicidade, hipercalemia, hipopotassemia e interações farmacológicas de ATBs</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>33. Aminoglicosídeo + Vancomicina</strong><span><em>Risco:</em> nefrotoxicidade sinérgica → IRA.<br><em>Alternativa:</em> Evitar associação. Se necessária: dose única diária de aminoglicosídeo + monitorar creatinina diariamente.</span></div>
+        <div class="info-box"><strong>34. Aminoglicosídeo + Furosemida</strong><span><em>Risco:</em> ototoxicidade e nefrotoxicidade aditivas.<br><em>Alternativa:</em> Monitorar audiometria em uso prolongado. Preferir etacrínico apenas se furosemida indisponível.</span></div>
+        <div class="info-box"><strong>35. Metotrexato + AINEs/Sulfa</strong><span><em>Risco:</em> redução da excreção renal de metotrexato → toxicidade grave (mucosite, pancitopenia, nefrotoxicidade).<br><em>Alternativa:</em> Paracetamol para dor. Monitorar hemograma e creatinina. Leucovorin de resgate.</span></div>
+        <div class="info-box"><strong>36. Lítio + AINEs/IECA/Diuréticos tiazídicos</strong><span><em>Risco:</em> elevação da litememia → toxicidade (tremor, confusão, crise convulsiva).<br><em>Alternativa:</em> Monitorar litememia ao iniciar qualquer medicação. Paracetamol seguro.</span></div>
+        <div class="info-box"><strong>37. IECA + Suplementos de potássio/Heparina</strong><span><em>Risco:</em> hipercalemia grave → arritmia.<br><em>Alternativa:</em> Monitorar K+ regularmente. Suspender suplemento K+ ou reduzir dose.</span></div>
+        <div class="info-box"><strong>38. TMP-SMX + Espironolactona + IECA</strong><span><em>Risco:</em> hipercalemia grave e frequentemente fatal (estudo retrospectivo: ↑ risco morte súbita 12×).<br><em>Alternativa:</em> Monitorar K+ e creatinina 48–72h após início do SMX. Dosar K+ e função renal.</span></div>
+        <div class="info-box"><strong>39. Fluorquinolonas + Antiácidos/Sucralfato/Ferro</strong><span><em>Risco:</em> quelação → redução da absorção de quinolona → falha terapêutica.<br><em>Alternativa:</em> Intervalo mínimo 2–4h entre administração de quinolona e quelantes.</span></div>
+        <div class="info-box"><strong>40. Anfotericina B + Diuréticos de alça</strong><span><em>Risco:</em> hipocalemia e hipomagnesemia graves → arritmias.<br><em>Alternativa:</em> Suplementação proativa de K+ e Mg2+. Monitorar eletrólitos diariamente.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Interações Endócrinas, Psiquiátricas e Outras Relevantes</div><div class="card-subtitle">Hipoglicemia, crise tireoidiana, antipsicóticos e mais</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>41. Insulina + Betabloqueadores</strong><span><em>Risco:</em> mascara sinais adrenérgicos de hipoglicemia (taquicardia, tremor). Glicemia permanece baixa sem sintomas de alerta.<br><em>Alternativa:</em> Preferir betabloqueadores cardioseletivos (bisoprolol, metoprolol). Monitorar glicemia mais frequentemente.</span></div>
+        <div class="info-box"><strong>42. Sulfonilureia + Fluconazol</strong><span><em>Risco:</em> inibição CYP2C9 → hipoglicemia grave prolongada.<br><em>Alternativa:</em> Monitorar glicemia. Substituir sulfonilureia por inibidor DPP-4 ou metformina se possível.</span></div>
+        <div class="info-box"><strong>43. Levotiroxina + Carbonato de cálcio/Ferro oral</strong><span><em>Risco:</em> quelação → absorção reduzida de T4 → hipotireoidismo.<br><em>Alternativa:</em> Intervalo mínimo 4h entre levotiroxina e suplementos. Tomar levotiroxina em jejum.</span></div>
+        <div class="info-box"><strong>44. Corticosteroides + AINEs</strong><span><em>Risco:</em> úlcera péptica e sangramento GI aditivos.<br><em>Alternativa:</em> Omeprazol 20–40mg/d profilático obrigatório se combinação inevitável.</span></div>
+        <div class="info-box"><strong>45. Antipsicóticos (haloperidol, clozapina) + Tabagismo</strong><span><em>Risco:</em> tabagismo induz CYP1A2 → reduz níveis de clozapina e olanzapina → recaída psiquiátrica.<br><em>Alternativa:</em> Ao parar de fumar, reduzir dose de clozapina/olanzapina 30–40% para evitar toxicidade.</span></div>
+        <div class="info-box"><strong>46. Clozapina + Ciprofloxacino</strong><span><em>Risco:</em> inibição CYP1A2 → níveis de clozapina 3–4× → sedação, convulsão, agranulocitose.<br><em>Alternativa:</em> Evitar combinação. Usar outro ATB. Se necessário: reduzir clozapina 50% e monitorar.</span></div>
+        <div class="info-box"><strong>47. Álcool + Metronidazol/Tinidazol</strong><span><em>Risco:</em> efeito antabuse (acetaldeído acumulado) → rubor, taquicardia, vômitos, hipotensão.<br><em>Alternativa:</em> Proibir álcool durante tratamento + 48h após. Orientar paciente explicitamente.</span></div>
+        <div class="info-box"><strong>48. Metotrexato + Ácido fólico/Leucovorin</strong><span><em>Risco de não usar:</em> toxicidade de MTX. Leucovorin reduz toxicidade sem reduzir efeito antineoplásico.<br><em>Conduta:</em> Suplementar folato 5mg/semana em uso reumatológico. Leucovorin de resgate em altas doses.</span></div>
+        <div class="info-box"><strong>49. Grapefruit + Estatinas/Bloqueadores de canal Ca²⁺/Imunossupressores</strong><span><em>Risco:</em> inibição intestinal de CYP3A4 → aumento de níveis → toxicidade.<br><em>Alternativa:</em> Evitar grapefruit nas 4h antes de sinvastatina, atorvastatina, nifedipina, ciclosporina. Pravastatina é segura.</span></div>
+        <div class="info-box"><strong>50. Alendronato/Bifosfonatos + Antiácidos/Alimentos</strong><span><em>Risco:</em> absorção reduzida a &lt;1% se não tomado em jejum com água.<br><em>Alternativa:</em> Tomar em jejum absoluto com 200mL de água, permanecer em pé por 30 min. Não ingerir nada por 30 min.</span></div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /int-cards -->
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     EMERGÊNCIA — ATLS + MEDICAÇÕES
+══════════════════════════════════════════════════ -->
+<div id="emergencia" class="section">
+  <div class="section-title">Emergência — ATLS, protocolos e drogas com diluições</div>
+
+  <!-- ATLS -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">ATLS — Primary Survey (ABCDE do Trauma)</div><div class="card-subtitle">Avaliação primária sistemática — simultaneidade é a chave</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>A — Airway (Via Aérea + Cervical)</strong><span>Falar com o paciente = via aérea patente. Obstrução: manobra jaw thrust (suspeita cervical), cânula de Guedel, IOT se GCS ≤8. Estabilizar coluna cervical em TODOS os traumas.</span></div>
+        <div class="info-box"><strong>B — Breathing (Respiração)</strong><span>Ausculta bilateral, expansibilidade, FR, SpO₂. Tratar imediatamente: pneumotórax hipertensivo (agulha 2° EIC LMC → dreno), hemotórax maciço, tórax instável, pneumotórax aberto.</span></div>
+        <div class="info-box"><strong>C — Circulation (Circulação + Hemorragia)</strong><span>Controle de hemorragia externa (compressão direta, torniquete). 2 acessos calibrosos (≥14G). Cristaloide 1L se hipotensão, depois transfusão 1:1:1 (CH:PFC:Plaquetas) em hemorragia grave. Meta PAS 80–90 em trauma penetrante.</span></div>
+        <div class="info-box"><strong>D — Disability (Déficit Neurológico)</strong><span>GCS, pupilas (tamanho, simetria, reatividade), glicemia capilar. GCS ≤8: IOT. Pupila dilatada fixa unilateral = herniação até prova em contrário.</span></div>
+        <div class="info-box"><strong>E — Exposure + Ambiente</strong><span>Despir completamente. Log roll para avaliar dorso. Prevenir hipotermia (cobertores, fluidos aquecidos, sala aquecida). Temperatura &lt;35°C = "lethal triad" com acidose e coagulopatia.</span></div>
+        <div class="info-box"><strong>Secondary Survey</strong><span>Só após Primary Survey completo e paciente estabilizado. Da cabeça aos pés, AMPLE (alergias, medicações, passado médico, última refeição, evento). Exames complementares, sondas, FAST.</span></div>
+      </div>
+      <div class="warn-box"><strong>Tríade da morte no trauma:</strong> Hipotermia + Acidose + Coagulopatia. Prevenir e reverter cada componente simultaneamente. Controle de danos cirúrgico precoce se necessário.</div>
+    </div>
+  </div>
+
+  <!-- IOT RSI -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">IOT em Sequência Rápida (RSI) — Medicações e protocolo</div><div class="card-subtitle">Pré-oxigenação → sedação → bloqueio → laringoscopia</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="sub-title">Protocolo RSI — 7 Ps</div>
+      <ul class="list">
+        <li><strong>Preparation:</strong> equipamento checado (laringoscópio, cânulas 7,0–8,0, fio guia, AMBU, aspirador), acesso venoso, monitor.</li>
+        <li><strong>Preoxygenation:</strong> O₂ 100% máscara não-reinalante por 3 min ou 8 respirações máximas. Posição sniffing (cabeça elevada 20°).</li>
+        <li><strong>Pre-treatment (se indicado):</strong> Lidocaína 1,5mg/kg IV (TCE/HIC, broncoespasmo). Atropina 0,01mg/kg em &lt;10 anos (prevenir bradicardia).</li>
+        <li><strong>Paralysis + Sedation:</strong> sedativo + bloqueador neuromuscular simultâneos.</li>
+        <li><strong>Protection/Positioning:</strong> pressão cricoide controversa. Posição olfativa.</li>
+        <li><strong>Placement:</strong> laringoscopia, IOT. Confirmar com capnografia (ETCO₂), ausculta bilateral.</li>
+        <li><strong>Post-intubation management:</strong> sedação e analgesia contínuas, ventilação protetora, radiografia de tórax.</li>
+      </ul>
+      <div class="sub-title">Drogas de RSI — doses e diluições</div>
+      <div class="row">
+        <div class="info-box"><strong>Etomidato ★ (Sedação)</strong><span>0,3 mg/kg IV (bolus). Ampola 20mg/10mL — usar puro. Rápido, estável hemodinamicamente. Evitar em sepse/adrenal (supressão cortisol).</span></div>
+        <div class="info-box"><strong>Cetamina (Sedação)</strong><span>1–2 mg/kg IV ou 4mg/kg IM. Ampola 500mg/10mL → diluir para 10mg/mL. Broncodilatador. Escolha em broncoespasmo e hipotensão. Manutenção: 1–2mg/kg/h.</span></div>
+        <div class="info-box"><strong>Propofol (Sedação)</strong><span>1,5–2,5 mg/kg IV. Ampola 200mg/20mL — usar puro. Hipotensor — evitar em instabilidade hemodinâmica. Reduzir dose em idosos (1mg/kg).</span></div>
+        <div class="info-box"><strong>Midazolam (Sedação)</strong><span>0,1–0,3 mg/kg IV. Ampola 15mg/3mL → diluir para 1mg/mL (15mg + 12mL SF). Menor confiabilidade hemodinâmica que etomidato.</span></div>
+        <div class="info-box"><strong>Succinilcolina ★ (BNM despol.)</strong><span>1,5 mg/kg IV (dobrar se IM). Ampola 200mg/10mL — usar puro. Início 45–60s, duração 10–15 min. Contraindicações: hipercalemia, queimaduras extensas &gt;48h, lesão medular crônica, miopatias.</span></div>
+        <div class="info-box"><strong>Rocurônio (BNM não despol.)</strong><span>1,2 mg/kg IV (RSI). Ampola 50mg/5mL — usar puro. Início 60–90s, duração 45–60 min. Reversão com sugammadex 16mg/kg.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANAFILAXIA -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Anafilaxia — Protocolo de emergência</div><div class="card-subtitle">Adrenalina é o único tratamento definitivo — sem contraindicações absolutas</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="danger-box"><strong>Adrenalina PRIMEIRO — não esperar:</strong> 0,3–0,5 mg IM (adulto) na face anterolateral da coxa. Repetir a cada 5–15 min se necessário. Via IM &gt;&gt; SC na anafilaxia.</div>
+      <div class="row">
+        <div class="info-box"><strong>Adrenalina IM</strong><span>0,3–0,5 mg (adulto) | 0,01 mg/kg (criança, máx 0,5mg). Solução 1:1000 (1mg/mL) — aspirar 0,3–0,5mL.</span></div>
+        <div class="info-box"><strong>Adrenalina IV (choque refratário)</strong><span>1mg em 10mL SF (1:10.000) IV lento. Ou infusão: 1mg em 250mL SG5% → 1–10 mcg/min. Monitorar ECG.</span></div>
+        <div class="info-box"><strong>Posição + Acesso + O₂</strong><span>Decúbito dorsal com MMII elevados (Trendelenburg). O₂ máscara 10–15 L/min. 2 acessos calibrosos. Cristaloide 1–2L em bolus.</span></div>
+        <div class="info-box"><strong>Difenidramina</strong><span>25–50mg IV (anti-H1). NÃO substitui adrenalina. Adjuvante para urticária e prurido. Cimetidina 300mg IV (anti-H2) pode ser associada.</span></div>
+        <div class="info-box"><strong>Hidrocortisona</strong><span>200–500mg IV (adulto) ou metilprednisolona 125mg IV. Adjuvante — efeito em 4–6h. Previne reação bifásica (ocorre em 5–20%).</span></div>
+        <div class="info-box"><strong>Salbutamol</strong><span>Broncoespasmo refratário: 2,5–5mg nebulização ou 4–8 jatos spray. Não substitui adrenalina em anafilaxia sistêmica.</span></div>
+      </div>
+      <div class="warn-box">Pacientes em uso de betabloqueadores podem não responder à adrenalina → usar glucagon 1–5mg IV (bolus) seguido de infusão 5–15 mcg/min. Observação mínima de 4–8h após anafilaxia grave (risco de reação bifásica).</div>
+    </div>
+  </div>
+
+  <!-- CHOQUE SÉPTICO - HORA 1 -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Sepse e Choque Séptico — Bundle da 1ª Hora (SSC 2024)</div><div class="card-subtitle">Hemoculturas → ATB → lactato → fluido → vasopressor</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="sub-title">Bundle 1h — Surviving Sepsis Campaign 2024</div>
+      <ul class="checklist">
+        <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Hemoculturas:</strong> 2 pares (aeróbio + anaeróbio) ANTES do antibiótico. Não atrasar ATB &gt;45 min para coleta.</span></li>
+        <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Antibiótico empírico:</strong> dentro de 1h do diagnóstico de sepse; dentro de 1h no choque séptico. Vancomicina 25mg/kg + Pip-tazo 4,5g ou Cefepime 2g IV.</span></li>
+        <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Lactato:</strong> colher imediatamente. Meta: clearance &gt;10% em 2h. Lactato &gt;4 mmol/L = ressuscitação agressiva.</span></li>
+        <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Cristaloide:</strong> 30mL/kg SF 0,9% ou Ringer lactato em 3h SE hipotensão ou lactato ≥4. Reavaliar responsividade.</span></li>
+        <li><i class="ti ti-check check-icon" aria-hidden="true"></i><span><strong>Vasopressor:</strong> noradrenalina se PAM &lt;65 após fluido adequado. Meta PAM ≥65 mmHg.</span></li>
+      </ul>
+      <div class="sub-title">Vasopressores — diluições e doses</div>
+      <div class="row">
+        <div class="info-box"><strong>Noradrenalina ★ (1ª linha)</strong><span>Diluição padrão: 4mg em 248mL SG5% = 0,016mg/mL (16mcg/mL). Dose: 0,01–3 mcg/kg/min. Iniciar: 0,05–0,1 mcg/kg/min em acesso central.</span></div>
+        <div class="info-box"><strong>Vasopressina (2ª linha)</strong><span>20 UI em 100mL SG5% = 0,2 UI/mL. Dose fixa: 0,03–0,04 UI/min (não titular). Usar associada quando noradrenalina &gt;0,25 mcg/kg/min.</span></div>
+        <div class="info-box"><strong>Dopamina (alternativa)</strong><span>200mg em 240mL SG5% = 800mcg/mL. Dose vasopressora: 5–20 mcg/kg/min. Maior arritmogenicidade que noradrenalina — não é 1ª linha.</span></div>
+        <div class="info-box"><strong>Adrenalina (refratário)</strong><span>4mg em 246mL SG5% = 16mcg/mL. Dose: 0,1–1 mcg/kg/min. Choque refratário a noradrenalina + vasopressina.</span></div>
+        <div class="info-box"><strong>Dobutamina (inotrópico)</strong><span>250mg em 230mL SG5% = 1000mcg/mL. Dose: 2,5–20 mcg/kg/min. Disfunção miocárdica + choque séptico. Monitorar arritmias.</span></div>
+        <div class="info-box"><strong>Hidrocortisona (choque refratário)</strong><span>200mg/24h IV em infusão contínua (diluir em 48mL SF → 48mL/h) OU 50mg 6/6h bolus. Indicar se vasopressor necessário após ressuscitação adequada.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CRISES HIPERTENSIVAS -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Crise Hipertensiva — Urgência vs Emergência</div><div class="card-subtitle">Diluições e alvos de PA por síndrome</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>Nitroprussiato de sódio</strong><span>50mg em 250mL SG5% = 200mcg/mL. Dose: 0,3–10 mcg/kg/min IV. Proteger da luz. Monitorar tiocianato em uso &gt;48h ou DRC. Emergência geral, encefalopatia.</span></div>
+        <div class="info-box"><strong>Nicardipina IV</strong><span>25mg em 240mL SG5% = 100mcg/mL. Dose: 5–15 mg/h. Preferir no AVC isquêmico agudo (PA &gt;185/110 pré-trombólise) e encefalopatia.</span></div>
+        <div class="info-box"><strong>Labetalol IV</strong><span>Bolus: 20mg IV em 2 min, repetir 40–80mg cada 10 min (máx 300mg). Infusão: 2mg/min. Escolha em dissecção aórtica (junto com nitroprussiato), eclâmpsia, feocromocitoma.</span></div>
+        <div class="info-box"><strong>Hidralazina IV</strong><span>10–20mg IV (ou 10–50mg IM) cada 4–6h. Eclâmpsia/pré-eclâmpsia grave. Início 10–30 min, duração 2–4h. Alternativa: nifedipina 10mg VO (off-label).</span></div>
+        <div class="info-box"><strong>Esmolol IV</strong><span>500 mcg/kg bolus → 50–200 mcg/kg/min infusão. Dissecção aórtica (meta FC &lt;60, PAS &lt;120). Meia-vida 9 min — titulável.</span></div>
+        <div class="info-box"><strong>Captopril SL (urgência)</strong><span>25mg SL — urgência hipertensiva ambulatorial. Não usar em gestação. Início 15–30 min. Risco de hipotensão abrupta.</span></div>
+      </div>
+      <div class="sub-title">Alvos de PA por síndrome</div>
+      <div class="row">
+        <div class="info-box"><strong>AVC isquêmico (sem trombólise)</strong><span>PA &lt;220/120 — não tratar agressivamente nas primeiras 24h. Meta: redução de 15% nas 1ª 24h se PA &gt;220.</span></div>
+        <div class="info-box"><strong>AVC isquêmico (pré-trombólise)</strong><span>PA &lt;185/110 obrigatório. Usar labetalol IV ou nicardipina para atingir alvo antes do rtPA.</span></div>
+        <div class="info-box"><strong>Dissecção aórtica</strong><span>PAS 100–120 mmHg + FC &lt;60 bpm. Labetalol IV (ou esmolol) + nitroprussiato. Cirurgia de emergência em tipo A.</span></div>
+        <div class="info-box"><strong>Eclâmpsia/Pré-eclâmpsia grave</strong><span>PA &gt;160/110: tratar imediatamente. Hidralazina IV ou labetalol IV. Sulfato de magnésio para prevenção de eclâmpsia.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TPAV/TEP -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">TEP Maciço e PCR — Trombólise e Suporte</div><div class="card-subtitle">Alteplase, anticoagulação e manejo do choque obstrutivo</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>Alteplase (rtPA) — TEP maciço</strong><span>100mg IV em 2h (10mg bolus inicial em 1–2 min → 90mg em 2h). Ou 0,6mg/kg em 15 min (PCR). Monitorar sangramento. Heparina durante e após.</span></div>
+        <div class="info-box"><strong>Heparina não fracionada (HNF)</strong><span>Bolus 80 UI/kg IV → 18 UI/kg/h infusão contínua. Diluição: 25.000 UI em 250mL SF = 100 UI/mL. Meta TTPa 60–100s (2–3× controle).</span></div>
+        <div class="info-box"><strong>Enoxaparina</strong><span>TEP/TVP: 1 mg/kg SC 12/12h ou 1,5mg/kg/d (tratamento). Profilaxia: 40mg/d SC. Reduzir 50% se ClCr &lt;30. Monitorar anti-Xa em obesos e gestantes.</span></div>
+        <div class="info-box"><strong>Suporte no TEP maciço</strong><span>O₂ alto fluxo. Cristaloide cauteloso (VD já sobrecarregado — 500mL e reavalia). Vasopressor: noradrenalina. Evitar PEEP alta se em VM. ECMO se refratário.</span></div>
+      </div>
+      <div class="warn-box">PCR em contexto de TEP: alteplase 50mg bolus IV durante RCP. Continuar RCP por 60–90 min após trombólise. Não é contraindicação de compressões torácicas.</div>
+    </div>
+  </div>
+
+  <!-- PCR/ACLS -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">PCR — ACLS: ritmos, medicações e doses</div><div class="card-subtitle">FV/TVSP → Assistolia/AESP → Causas reversíveis (5H5T)</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>RCP — Qualidade</strong><span>Compressões 5–6 cm, FC 100–120/min, relação 30:2 (sem via aérea avançada). Com IOT: compressões contínuas + ventilação 10/min.</span></div>
+        <div class="info-box"><strong>Adrenalina (TODOS os ritmos)</strong><span>1mg IV/IO 3–5 min. FV/TV: após 2º choque. AESP/Assistolia: imediatamente. Diluição: 1mg em 10mL SF = 0,1mg/mL.</span></div>
+        <div class="info-box"><strong>Amiodarona (FV/TVSP refratária)</strong><span>300mg IV bolus após 3º choque. Segunda dose: 150mg. Diluir em 20mL SG5%. Manutenção pós-PCR: 1mg/min × 6h → 0,5mg/min × 18h.</span></div>
+        <div class="info-box"><strong>Lidocaína (alternativa)</strong><span>1–1,5 mg/kg IV. Segunda dose: 0,5–0,75 mg/kg (máx 3mg/kg). Se amiodarona indisponível em FV/TVSP refratária.</span></div>
+        <div class="info-box"><strong>Sulfato de magnésio</strong><span>Torsades de pointes: 1–2g IV em 1–2 min. Hipomagnesemia associada à FV refratária: 1–2g IV.</span></div>
+        <div class="info-box"><strong>Bicarbonato de sódio</strong><span>Uso seletivo: hipercalemia documentada, intoxicação por TCA, acidose metabólica pré-existente grave. 1 mEq/kg IV. Não usar rotineiramente.</span></div>
+      </div>
+      <div class="sub-title">5H5T — Causas reversíveis de PCR</div>
+      <div class="row">
+        <div class="info-box"><strong>5 H's</strong><span>Hipóxia | Hipovolemia | Hiper/Hipopotassemia | Hipotermia | Hidrogênio (acidose)</span></div>
+        <div class="info-box"><strong>5 T's</strong><span>Tensão (pneumotórax hipertensivo) | Tamponamento cardíaco | Toxinas | Trombose (TEP) | Trombose coronariana (IAM)</span></div>
+      </div>
+      <div class="sub-title">Cuidados pós-ressuscitação (ROSC)</div>
+      <ul class="list">
+        <li>Controle direcionado de temperatura: 32–36°C por 24h (hipertermia piora neurológico)</li>
+        <li>SpO₂ 94–98% — evitar hiperoxia (FiO₂ mínima para manter SpO₂)</li>
+        <li>ETCO₂ 35–45 mmHg — evitar hiperventilação (vasoconstrição cerebral)</li>
+        <li>PAM ≥65–80 mmHg — vasopressor se necessário</li>
+        <li>Glicemia 140–180 mg/dL. ECG 12 derivações — IAMCST: cateterismo urgente</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- IAM/SCA -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">SCA / IAMCST — Protocolo de manejo inicial</div><div class="card-subtitle">Reperfusão dentro de 90 min (ICP) ou 30 min (trombólise)</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="sub-title">Medicações iniciais (MONAB)</div>
+      <div class="row">
+        <div class="info-box"><strong>M — Morfina</strong><span>2–4mg IV se dor refratária a nitrato. Atenção: morfina atrasa absorção de ticagrelor — usar com parcimônia.</span></div>
+        <div class="info-box"><strong>O — Oxigênio</strong><span>Apenas se SpO₂ &lt;90%. Hiperoxia é deletéria em IAM normoxêmico.</span></div>
+        <div class="info-box"><strong>N — Nitrato</strong><span>Isossorbida SL 5mg (até 3 doses com intervalo 5 min). Contraindicado: hipotensão, IAM de VD, uso de sildenafila &lt;24h.</span></div>
+        <div class="info-box"><strong>A — AAS</strong><span>300mg VO mastigado (dose de ataque). Manutenção: 100mg/d indefinido.</span></div>
+        <div class="info-box"><strong>B — Betabloqueador</strong><span>Metoprolol 5mg IV (3 doses cada 5 min) ou 25–50mg VO se estável. Contraindicado em Killip III–IV, BAVT, bradicardia, broncoespasmo.</span></div>
+      </div>
+      <div class="sub-title">Anticoagulação e antiplaquetário duplo</div>
+      <div class="row">
+        <div class="info-box"><strong>Heparina (ICP primária)</strong><span>70–100 UI/kg IV bolus (sem inibidor GP IIb/IIIa). Ou enoxaparina 0,5mg/kg IV bolus.</span></div>
+        <div class="info-box"><strong>Ticagrelor (1ª escolha)</strong><span>180mg VO ataque → 90mg 12/12h manutenção. Associar ao AAS. Contraindicado: AVC hemorrágico prévio, sangramento ativo.</span></div>
+        <div class="info-box"><strong>Clopidogrel (alternativa)</strong><span>600mg VO ataque → 75mg/d manutenção. Usar se ticagrelor indisponível ou contraindicado.</span></div>
+        <div class="info-box"><strong>Trombólise (se ICP &gt;120 min)</strong><span>Tenecteplase (TNK): dose peso-ajustada IV bolus único (30–50mg). Estreptoquinase: 1,5 MUI em 60 min. Alteplase: 15mg bolus + 0,75mg/kg em 30min + 0,5mg/kg em 60min.</span></div>
+      </div>
+      <div class="warn-box">IAM de VD (infra ST em V3R–V4R, associado a IAMCST inferior): CONTRAINDICADO nitrato e diurético. Tratar com volume 500–1000mL + vasopressor (noradrenalina). Manter ritmo sinusal e FC adequada.</div>
+    </div>
+  </div>
+
+  <!-- STATUS EPILÉPTICO -->
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div><div class="card-title">Status Epiléptico — Escalonamento de tratamento</div><div class="card-subtitle">Protocolo em fases — cada etapa com tempo definido</div></div>
+      <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="info-box"><strong>Fase 0 (0–5 min) — ABC</strong><span>Via aérea, O₂, acesso venoso, glicemia capilar. Glicose 50mL a 50% IV se hipoglicemia. Tiamina 100mg IV antes da glicose se alcoolista.</span></div>
+        <div class="info-box"><strong>Fase 1 (5–20 min) — BZD</strong><span>Lorazepam 0,1mg/kg IV (máx 4mg/dose, repetir 1×) OU Diazepam 0,15mg/kg IV (máx 10mg) OU Midazolam 10mg IM (adulto &gt;40kg). Meta: cessação da crise.</span></div>
+        <div class="info-box"><strong>Fase 2 (20–40 min) — 2ª linha</strong><span>Fenitoína 20mg/kg IV (50mg/min, ECG monitorado) OU Valproato 40mg/kg IV (6mg/kg/min, máx 3g) OU Levetiracetam 60mg/kg IV (máx 4500mg). Qualquer um dos três.</span></div>
+        <div class="info-box"><strong>Fase 3 (&gt;40 min) — Status refratário</strong><span>UTI + Propofol: 1–2mg/kg bolus → 2–10mg/kg/h OU Midazolam: 0,2mg/kg bolus → 0,05–2mg/kg/h OU Tiopental: 3–5mg/kg bolus → 3–5mg/kg/h. EEG contínuo — meta burst-suppression.</span></div>
+      </div>
+      <div class="warn-box">Causas a investigar simultaneamente: hipoglicemia, hiponatremia, encefalopatia hipertensiva, meningite (punção após TC se suspeita), intoxicação, não adesão a anticonvulsivante. Não adiar TC ou punção lombar se clinicamente indicado.</div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.closest('.nav-btn').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+function filterCards(section) {
+  const q = document.getElementById(section + '-search').value.toLowerCase().trim();
+  let found = 0;
+  document.querySelectorAll('#' + section + '-cards .card').forEach(c => {
+    const text = (c.dataset.text || '') + ' ' + c.innerText.toLowerCase();
+    const show = q === '' || text.includes(q);
+    c.style.display = show ? '' : 'none';
+    if (show) found++;
+  });
+}
+function filterInteracoes() {
+  const q = document.getElementById('int-search').value.toLowerCase().trim();
+  document.querySelectorAll('#int-cards .card').forEach(c => {
+    c.style.display = c.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+function filterTag(section, tag, btn) {
+  document.querySelectorAll('.filter-row .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#' + section + '-cards .card').forEach(c => {
+    if (tag === 'all') { c.style.display = ''; return; }
+    const tags = (c.dataset.tags || '').split(' ');
+    c.style.display = tags.includes(tag) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
